@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+# file trung gian, chay lai script de sinh ra
+outputs/**/*.npy
+outputs/**/log.txt
+# du lieu goc khong dua len git
+DurianScan/
+*.xlsx
