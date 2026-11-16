@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.tmp
+# cache hinh hoc (chep tu plan_1 / tinh lai bang hinh_hoc.py)
+outputs/cache/
+# du lieu train xuat ra (chay lai xuat_du_lieu.py)
+outputs/du_lieu/
+outputs/du_lieu.zip
+# anh xem truoc khi to (sinh lai duoc)
+outputs/nhan_vung/khung/*_xem.jpg
