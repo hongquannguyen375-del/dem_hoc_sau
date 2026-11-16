@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+# file trung gian, chay lai script de sinh ra
+outputs/**/*.npy
+outputs/**/log.txt
+# du lieu goc khong dua len git
+DurianScan/
+*.xlsx
+# video phu DEM (nang, chay lai video_phu_dem.py de sinh ra)
+outputs/video/

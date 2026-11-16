@@ -1,0 +1,76 @@
+FFT cu (k=3..5), theo lan quet: tong 18/32   co hoc nho 2/10   khong co 16/22
+FFT cu, theo qua (chi CAM_TREN): tong 11/16   co hoc nho 2/5   khong co 9/11
+30 cach loc x 9 nguong = 270 cau hinh
+[1/30]    8s  src=slit K=10 S=0.0 feat=h s=0.0  | tot nhat den gio: 10 qua dung
+[2/30]   22s  src=slit K=10 S=0.0 feat=k s=6.0  | tot nhat den gio: 10 qua dung
+[3/30]   32s  src=slit K=10 S=0.0 feat=k s=10.0  | tot nhat den gio: 10 qua dung
+[4/30]   44s  src=slit K=10 S=0.0 feat=g s=6.0  | tot nhat den gio: 10 qua dung
+[5/30]   54s  src=slit K=10 S=0.0 feat=g s=10.0  | tot nhat den gio: 10 qua dung
+[6/30]   62s  src=slit K=10 S=3.0 feat=h s=0.0  | tot nhat den gio: 10 qua dung
+[7/30]   75s  src=slit K=10 S=3.0 feat=k s=6.0  | tot nhat den gio: 10 qua dung
+[8/30]   85s  src=slit K=10 S=3.0 feat=k s=10.0  | tot nhat den gio: 10 qua dung
+[9/30]   96s  src=slit K=10 S=3.0 feat=g s=6.0  | tot nhat den gio: 10 qua dung
+[10/30]  106s  src=slit K=10 S=3.0 feat=g s=10.0  | tot nhat den gio: 10 qua dung
+[11/30]  114s  src=slit K=14 S=0.0 feat=h s=0.0  | tot nhat den gio: 10 qua dung
+[12/30]  131s  src=slit K=14 S=0.0 feat=k s=6.0  | tot nhat den gio: 10 qua dung
+[13/30]  143s  src=slit K=14 S=0.0 feat=k s=10.0  | tot nhat den gio: 10 qua dung
+[14/30]  156s  src=slit K=14 S=0.0 feat=g s=6.0  | tot nhat den gio: 10 qua dung
+[15/30]  166s  src=slit K=14 S=0.0 feat=g s=10.0  | tot nhat den gio: 10 qua dung
+[16/30]  175s  src=slit K=14 S=3.0 feat=h s=0.0  | tot nhat den gio: 10 qua dung
+[17/30]  191s  src=slit K=14 S=3.0 feat=k s=6.0  | tot nhat den gio: 10 qua dung
+[18/30]  203s  src=slit K=14 S=3.0 feat=k s=10.0  | tot nhat den gio: 10 qua dung
+[19/30]  216s  src=slit K=14 S=3.0 feat=g s=6.0  | tot nhat den gio: 10 qua dung
+[20/30]  227s  src=slit K=14 S=3.0 feat=g s=10.0  | tot nhat den gio: 10 qua dung
+[21/30]  237s  src=slit K=18 S=0.0 feat=h s=0.0  | tot nhat den gio: 10 qua dung
+[22/30]  259s  src=slit K=18 S=0.0 feat=k s=6.0  | tot nhat den gio: 10 qua dung
+[23/30]  270s  src=slit K=18 S=0.0 feat=k s=10.0  | tot nhat den gio: 10 qua dung
+[24/30]  286s  src=slit K=18 S=0.0 feat=g s=6.0  | tot nhat den gio: 10 qua dung
+[25/30]  297s  src=slit K=18 S=0.0 feat=g s=10.0  | tot nhat den gio: 10 qua dung
+[26/30]  307s  src=slit K=18 S=3.0 feat=h s=0.0  | tot nhat den gio: 10 qua dung
+[27/30]  330s  src=slit K=18 S=3.0 feat=k s=6.0  | tot nhat den gio: 10 qua dung
+[28/30]  341s  src=slit K=18 S=3.0 feat=k s=10.0  | tot nhat den gio: 10 qua dung
+[29/30]  358s  src=slit K=18 S=3.0 feat=g s=6.0  | tot nhat den gio: 10 qua dung
+[30/30]  368s  src=slit K=18 S=3.0 feat=g s=10.0  | tot nhat den gio: 10 qua dung
+
+270 cau hinh; 15 cau hinh tot nhat:
+   src=slit K=10 S=0.0 feat=h s=0.0 c=0.5 Lmin=0.25
+      theo qua: tong 10/16   co hoc nho 3/5   khong co 7/11 | theo lan quet: tong 14/32   co hoc nho 3/10   khong co 11/22
+   src=slit K=10 S=3.0 feat=h s=0.0 c=0.5 Lmin=0.15
+      theo qua: tong 9/16   co hoc nho 2/5   khong co 7/11 | theo lan quet: tong 12/32   co hoc nho 3/10   khong co 9/22
+   src=slit K=14 S=0.0 feat=h s=0.0 c=0.5 Lmin=0.35
+      theo qua: tong 8/16   co hoc nho 1/5   khong co 7/11 | theo lan quet: tong 9/32   co hoc nho 1/10   khong co 8/22
+   src=slit K=14 S=3.0 feat=h s=0.0 c=1.0 Lmin=0.15
+      theo qua: tong 8/16   co hoc nho 2/5   khong co 6/11 | theo lan quet: tong 8/32   co hoc nho 2/10   khong co 6/22
+   src=slit K=10 S=0.0 feat=g s=10.0 c=2.0 Lmin=0.35
+      theo qua: tong 7/16   co hoc nho 2/5   khong co 5/11 | theo lan quet: tong 14/32   co hoc nho 4/10   khong co 10/22
+   src=slit K=18 S=0.0 feat=k s=10.0 c=2.0 Lmin=0.35
+      theo qua: tong 7/16   co hoc nho 4/5   khong co 3/11 | theo lan quet: tong 12/32   co hoc nho 6/10   khong co 6/22
+   src=slit K=10 S=0.0 feat=h s=0.0 c=0.5 Lmin=0.15
+      theo qua: tong 7/16   co hoc nho 1/5   khong co 6/11 | theo lan quet: tong 11/32   co hoc nho 2/10   khong co 9/22
+   src=slit K=10 S=0.0 feat=h s=0.0 c=1.0 Lmin=0.15
+      theo qua: tong 7/16   co hoc nho 2/5   khong co 5/11 | theo lan quet: tong 11/32   co hoc nho 3/10   khong co 8/22
+   src=slit K=14 S=0.0 feat=g s=10.0 c=1.0 Lmin=0.35
+      theo qua: tong 7/16   co hoc nho 2/5   khong co 5/11 | theo lan quet: tong 11/32   co hoc nho 2/10   khong co 9/22
+   src=slit K=18 S=0.0 feat=g s=10.0 c=2.0 Lmin=0.15
+      theo qua: tong 7/16   co hoc nho 4/5   khong co 3/11 | theo lan quet: tong 11/32   co hoc nho 4/10   khong co 7/22
+   src=slit K=14 S=0.0 feat=k s=10.0 c=2.0 Lmin=0.35
+      theo qua: tong 7/16   co hoc nho 4/5   khong co 3/11 | theo lan quet: tong 10/32   co hoc nho 5/10   khong co 5/22
+   src=slit K=10 S=3.0 feat=h s=0.0 c=0.5 Lmin=0.25
+      theo qua: tong 7/16   co hoc nho 1/5   khong co 6/11 | theo lan quet: tong 9/32   co hoc nho 1/10   khong co 8/22
+   src=slit K=10 S=0.0 feat=g s=10.0 c=1.0 Lmin=0.35
+      theo qua: tong 6/16   co hoc nho 2/5   khong co 4/11 | theo lan quet: tong 13/32   co hoc nho 5/10   khong co 8/22
+   src=slit K=10 S=0.0 feat=g s=10.0 c=2.0 Lmin=0.25
+      theo qua: tong 6/16   co hoc nho 2/5   khong co 4/11 | theo lan quet: tong 12/32   co hoc nho 3/10   khong co 9/22
+   src=slit K=10 S=3.0 feat=g s=10.0 c=2.0 Lmin=0.35
+      theo qua: tong 6/16   co hoc nho 1/5   khong co 5/11 | theo lan quet: tong 12/32   co hoc nho 3/10   khong co 9/22
+tot nhat voi src=slit: src=slit K=10 S=0.0 feat=h s=0.0 c=0.5 Lmin=0.25 -> theo qua tong 10/16   co hoc nho 3/5   khong co 7/11
+tot nhat voi K=10: src=slit K=10 S=0.0 feat=h s=0.0 c=0.5 Lmin=0.25 -> theo qua tong 10/16   co hoc nho 3/5   khong co 7/11
+tot nhat voi K=14: src=slit K=14 S=0.0 feat=h s=0.0 c=0.5 Lmin=0.35 -> theo qua tong 8/16   co hoc nho 1/5   khong co 7/11
+tot nhat voi K=18: src=slit K=18 S=0.0 feat=k s=10.0 c=2.0 Lmin=0.35 -> theo qua tong 7/16   co hoc nho 4/5   khong co 3/11
+tot nhat voi S=0.0: src=slit K=10 S=0.0 feat=h s=0.0 c=0.5 Lmin=0.25 -> theo qua tong 10/16   co hoc nho 3/5   khong co 7/11
+tot nhat voi S=3.0: src=slit K=10 S=3.0 feat=h s=0.0 c=0.5 Lmin=0.15 -> theo qua tong 9/16   co hoc nho 2/5   khong co 7/11
+tot nhat voi feat=h: src=slit K=10 S=0.0 feat=h s=0.0 c=0.5 Lmin=0.25 -> theo qua tong 10/16   co hoc nho 3/5   khong co 7/11
+tot nhat voi feat=k: src=slit K=18 S=0.0 feat=k s=10.0 c=2.0 Lmin=0.35 -> theo qua tong 7/16   co hoc nho 4/5   khong co 3/11
+tot nhat voi feat=g: src=slit K=10 S=0.0 feat=g s=10.0 c=2.0 Lmin=0.35 -> theo qua tong 7/16   co hoc nho 2/5   khong co 5/11
+tot nhat voi s=6.0: src=slit K=10 S=3.0 feat=g s=6.0 c=2.0 Lmin=0.35 -> theo qua tong 6/16   co hoc nho 3/5   khong co 3/11
+tot nhat voi s=10.0: src=slit K=10 S=0.0 feat=g s=10.0 c=2.0 Lmin=0.35 -> theo qua tong 7/16   co hoc nho 2/5   khong co 5/11

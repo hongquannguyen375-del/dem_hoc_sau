@@ -1,0 +1,50 @@
+27 lan quet co nhan (da bo cac lan trong bo_qua.csv)
+
+lan quet                 GT nho | thuat toan  sai giu | nhan trung sot | tong  vs GT | ve 2 lan (lech)
+N1V10C3 2708              5   1 |     3      1   2 |    3     0   3 |    5  =   | 0 ()
+N1V10C3 2808              5   1 |     2      2   0 |    4     0   4 |    4  -1   | 0 ()
+N1V11C1 2708              5   3 |     3      3   0 |    5     0   5 |    5  =   | 0 ()
+N1V11C2 2708              5   2 |     3      2   1 |    4     0   4 |    5  =   | 0 ()
+N1V12C1 2708              5   2 |     5      3   2 |    3     0   3 |    5  =   | 0 ()
+N1V13C1 2808              3   0 |     3      2   1 |    2     0   2 |    3  =   | 0 ()
+N1V14C1 2708              5   2 |     3      2   1 |    4     0   4 |    5  =   | 0 ()
+N1V14C1 2808              5   2 |     3      1   2 |    3     0   3 |    5  =   | 0 ()
+N1V14C2 2708              5   1 |     3      0   3 |    2     0   2 |    5  =   | 0 ()
+N1V2C1_MOC 2708           4   1 |     8      8   0 |    1     0   1 |    1  -3   | 0 ()  (chua bam x)
+N1V2C2_MOC 2708           4   0 |     2      1   1 |    4     0   4 |    5  +1   | 0 ()
+N1V3C3 2708               4   0 |     2      0   2 |    2     0   2 |    4  =   | 0 ()
+N1V4C1-MOC 2708           5   0 |     3      2   1 |    5     0   5 |    6  +1   | 0 ()
+N1V5C2 2708               5   0 |     4      3   1 |    3     0   3 |    4  -1   | 0 ()
+N1V6C2_MOC 2708           5   0 |     2      2   0 |    5     0   5 |    5  =   | 0 ()
+N1V8C1 2708               5   2 |     4      2   2 |    2     0   2 |    4  -1   | 0 ()
+N1V8C3 2708               5   0 |     4      3   1 |    4     0   4 |    5  =   | 0 ()
+N2V12C3 2708              5   1 |     3      0   3 |    2     0   2 |    5  =   | 0 ()
+N2V13C1_MOC 2708          4   0 |     3      0   3 |    1     0   1 |    4  =   | 0 ()
+N2V13C2 2708              4   0 |     2      1   1 |    3     0   3 |    4  =   | 0 ()
+N2V17C3 2708              6   0 |     5      1   4 |    2     0   2 |    6  =   | 0 ()
+N2V1C2 2708               5   1 |     4      3   1 |    4     0   4 |    5  =   | 0 ()
+N2V1C3 2708               5   1 |     3      2   1 |    4     0   4 |    5  =   | 0 ()
+N2V5C1-MOC 2708           4   0 |     3      1   2 |    1     0   1 |    3  -1   | 0 ()
+N2V5C1 2808               4   0 |     2      0   2 |    2     0   2 |    4  =   | 0 ()
+N2V5C3 2708               5   3 |     3      1   2 |    3     0   3 |    5  =   | 0 ()
+N2V7C3 2808               4   0 |     4      3   1 |    4     0   4 |    5  +1   | 0 ()
+
+tong (thuat toan giu lai + ranh sot) = GT: 19/27; thieu 5, thua 3
+
+Tin hieu duoi ranh: hang xep trung vi (0 = lom ro nhu ranh, 0.5 = nhu goc ngau nhien, 1 = loi); [% ranh co hang < 0.1]
+nhom     so         vien    vien_tren    vien_duoi        toi_0        toi_1        noi_0        noi_1          dem
+dung     40  0.00 [ 97%]  0.02 [ 92%]  0.02 [ 92%]  0.20 [ 39%]  0.34 [ 21%]  0.61 [  3%]  0.66 [  0%]  0.07 [ 61%]
+sot      82  0.11 [ 46%]  0.11 [ 46%]  0.18 [ 34%]  0.15 [ 43%]  0.39 [ 22%]  0.64 [  9%]  0.71 [  7%]  0.07 [ 55%]
+sai      49  0.00 [ 96%]  0.02 [ 83%]  0.02 [ 89%]  0.42 [ 17%]  0.42 [ 17%]  0.53 [ 11%]  0.60 [ 17%]  0.12 [ 43%]
+
+Cuc tieu profile ban do vien:
+  ranh that (giu + sot) co cuc tieu trong +-12 do: 69/122
+  do noi cuc tieu trung ranh: trung vi 0.62; khong trung: 0.06 (69 / 47 cuc tieu)
+  dem = so cuc tieu co do noi >= t: t=0.05 (nhu lan_ranh) dung 3/27; t tot nhat 0.01 dung 9/27 (chon tren chinh mau nay)
+  bo-mot-qua (chon t tren cac lan quet con lai): dung 9/27
+
+Cuc tieu profile DEM depth (2-18):
+  ranh that (giu + sot) co cuc tieu trong +-12 do: 94/122
+  do noi cuc tieu trung ranh: trung vi 0.52; khong trung: 0.05 (100 / 82 cuc tieu)
+  dem = so cuc tieu co do noi >= t: t=0.05 (nhu lan_ranh) dung 11/27; t tot nhat 0.05 dung 11/27 (chon tren chinh mau nay)
+  bo-mot-qua (chon t tren cac lan quet con lai): dung 8/27
