@@ -1,0 +1,145 @@
+{
+ "ten": "N1V3C3_27082026_CAM_TREN",
+ "qua": "N1V3C3",
+ "ngay": "27082026",
+ "dkey": "27082026",
+ "phien": "20260827-113618-a5b7",
+ "cam": "CAM_TREN",
+ "nhom": "goc",
+ "fold": "2",
+ "mo_hinh": "fold2",
+ "GT": 4,
+ "hoc_nho": "0",
+ "so_hoc_nhan": 4,
+ "hoc_lep": [],
+ "dem": 4,
+ "goc_ranh": [
+  53.0,
+  135.0,
+  217.0,
+  291.0
+ ],
+ "vung_vo": {
+  "1": [
+   2,
+   0.823
+  ],
+  "2": [
+   3,
+   0.868
+  ],
+  "3": [
+   4,
+   0.849
+  ],
+  "4": [
+   1,
+   0.896
+  ]
+ },
+ "khung": [
+  {
+   "goc": 0.1,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.925,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.81,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 119.7,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.511,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.802,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.845,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 179.7,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 2,
+     "iou": 0.866,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.91,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 299.7,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.78,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.79,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  }
+ ],
+ "fft": 3,
+ "anh_vo": "anh/N1V3C3_27082026_CAM_TREN_vo.jpg",
+ "anh_khung": "anh/N1V3C3_27082026_CAM_TREN_khung.jpg",
+ "video": "video/N1V3C3_27082026_CAM_TREN.mp4",
+ "giay": 73.9
+}

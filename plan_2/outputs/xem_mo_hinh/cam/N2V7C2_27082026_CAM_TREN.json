@@ -1,0 +1,157 @@
+{
+ "ten": "N2V7C2_27082026_CAM_TREN",
+ "qua": "N2V7C2",
+ "ngay": "27082026",
+ "dkey": "27082026",
+ "phien": "20260827-102034-0d65",
+ "cam": "CAM_TREN",
+ "nhom": "dung",
+ "fold": "3",
+ "mo_hinh": "fold3",
+ "GT": 5,
+ "hoc_nho": "0",
+ "so_hoc_nhan": 5,
+ "hoc_lep": [],
+ "dem": 5,
+ "goc_ranh": [
+  5.0,
+  71.0,
+  133.0,
+  213.0,
+  293.0
+ ],
+ "vung_vo": {
+  "1": [
+   1,
+   0.831
+  ],
+  "2": [
+   2,
+   0.814
+  ],
+  "3": [
+   3,
+   0.924
+  ],
+  "4": [
+   4,
+   0.921
+  ],
+  "5": [
+   5,
+   0.935
+  ]
+ },
+ "khung": [
+  {
+   "goc": 2.1,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.914,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 5,
+     "iou": 0.956,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 122.2,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.84,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.91,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.903,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 182.2,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 2,
+     "iou": 0.682,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.932,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.834,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 302.2,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 4,
+     "iou": 0.932,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 5,
+     "iou": 0.924,
+     "vung": 2,
+     "tach": true,
+     "lep": false
+    }
+   ]
+  }
+ ],
+ "fft": 5,
+ "anh_vo": "anh/N2V7C2_27082026_CAM_TREN_vo.jpg",
+ "anh_khung": "anh/N2V7C2_27082026_CAM_TREN_khung.jpg",
+ "video": "video/N2V7C2_27082026_CAM_TREN.mp4",
+ "giay": 104.2
+}

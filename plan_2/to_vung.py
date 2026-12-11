@@ -290,7 +290,7 @@ class ToVung:
             img[m] = (0.65 * img[m] + 0.35 * LUT[so[m]]).astype(np.uint8)
         lines = self.gop_duong()
         if lines:
-            rv.ve_ranh(img, lines, f["theta"], f["ru"], f["rd"], lq.geo, lq.sigma, lq.phi_up, lq.phi_dn,
+            rv.ve_ranh(img, lines, f["theta"], *lq.r_vo(f["ru"], f["rd"]), lq.geo, lq.sigma, lq.phi_up, lq.phi_dn,
                        names=[("" if g["nguon"] == "tv" else "p1") for g in lines],
                        colors=[ss.WHITE if g["nguon"] == "tv" else CYAN for g in lines], text_color=ss.BLACK,
                        dashed=True)
@@ -794,8 +794,10 @@ def mo(s, cam):
     r = next((r for r in c._doc_csv(c.CHIA_TAP) if (r["qua"], r["dkey"]) == (s["sid"], s["dkey"])), None)
     if r and r["tap"] == "kiem_tra":
         raise SystemExit(f"{s['sid']} {s['dkey']} thuoc TAP KIEM TRA CUOI (chia_tap.csv) -> khong to nhan qua nay")
+    if c.goc_du_lieu() is None:
+        raise FileNotFoundError(c.KHONG_THAY_O)
     if not os.path.isdir(c.thu_muc(s, cam)):
-        raise FileNotFoundError(f"khong thay {c.thu_muc(s, cam)}: cam o DurianScan (hoac dat DURIAN_ROOT)")
+        raise FileNotFoundError(f"khong thay {c.thu_muc(s, cam)} (o du lieu: {c.tn.ROOT})")
     if c.ten(s, cam) not in c.ds_cache():
         print(f"  {c.ten(s, cam)}: chua co cache hinh hoc -> tinh truoc (~1 phut)...", flush=True)
         import hinh_hoc
@@ -805,7 +807,7 @@ def mo(s, cam):
 
 
 def s_tu_dong(r):
-    return dict(sid=r["qua"], ngay=r["ngay"], phien=r["phien"], dkey=r["dkey"], key=c.tn.gt_key(r["qua"]),
+    return dict(sid=r["qua"], ngay=r["ngay"], phien=r["phien"], dkey=r["dkey"], key=c.gt_key(r["qua"]),
                 gt=int(r["GT"]), gt_nho=int(r["hoc_nho"]))
 
 
@@ -814,8 +816,8 @@ def chay_danh_sach(tu=1, dot=None):
     rows = c._doc_csv(chia_tap.DS_GAN)
     if not rows:
         raise SystemExit("chua co danh sach: chay python chia_tap.py truoc")
-    if not os.path.isdir(c.tn.ROOT):
-        raise SystemExit(f"khong thay {c.tn.ROOT}: cam o DurianScan (hoac dat bien moi truong DURIAN_ROOT)")
+    if c.goc_du_lieu() is None:
+        raise SystemExit(c.KHONG_THAY_O)
     todo = [r for r in rows if not r["da_gan"] and int(r["stt"]) >= tu and (dot is None or r["dot"] == str(dot))]
     print(f"con {len(todo)} lan quet can to (tong {len(rows)})")
     nxt = {}

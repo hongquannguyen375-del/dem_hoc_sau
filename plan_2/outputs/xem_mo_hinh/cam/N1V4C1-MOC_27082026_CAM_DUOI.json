@@ -1,0 +1,176 @@
+{
+ "ten": "N1V4C1-MOC_27082026_CAM_DUOI",
+ "qua": "N1V4C1-MOC",
+ "ngay": "27082026",
+ "dkey": "27082026",
+ "phien": "20260827-155058-b641",
+ "cam": "CAM_DUOI",
+ "nhom": "lep_chua_ro",
+ "fold": "4",
+ "mo_hinh": "fold4",
+ "GT": 5,
+ "hoc_nho": "0",
+ "so_hoc_nhan": 6,
+ "hoc_lep": [],
+ "dem": 6,
+ "goc_ranh": [
+  37.0,
+  111.0,
+  137.0,
+  179.0,
+  273.0,
+  345.0
+ ],
+ "vung_vo": {
+  "1": [
+   2,
+   0.563
+  ],
+  "3": [
+   4,
+   0.77
+  ],
+  "4": [
+   5,
+   0.909
+  ],
+  "5": [
+   6,
+   0.914
+  ],
+  "6": [
+   1,
+   0.868
+  ],
+  "2": [
+   null,
+   0.0
+  ]
+ },
+ "khung": [
+  {
+   "goc": 0.0,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.683,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.813,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 6,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 119.6,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 2,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.44,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 5,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 180.2,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 3,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.662,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 5,
+     "iou": 0.912,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 300.3,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.509,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 5,
+     "iou": 0.694,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 6,
+     "iou": 0.814,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  }
+ ],
+ "fft": 3,
+ "anh_vo": "anh/N1V4C1-MOC_27082026_CAM_DUOI_vo.jpg",
+ "anh_khung": "anh/N1V4C1-MOC_27082026_CAM_DUOI_khung.jpg",
+ "video": "video/N1V4C1-MOC_27082026_CAM_DUOI.mp4",
+ "giay": 46.3
+}

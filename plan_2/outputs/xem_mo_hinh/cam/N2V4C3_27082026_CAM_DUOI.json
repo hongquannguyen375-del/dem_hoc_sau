@@ -1,0 +1,54 @@
+{
+ "ten": "N2V4C3_27082026_CAM_DUOI",
+ "qua": "N2V4C3",
+ "ngay": "27082026",
+ "dkey": "27082026",
+ "phien": "20260827-120025-a9df",
+ "cam": "CAM_DUOI",
+ "nhom": "kho",
+ "fold": "3",
+ "mo_hinh": "toan_bo",
+ "GT": 5,
+ "hoc_nho": "0",
+ "so_hoc_nhan": null,
+ "hoc_lep": [],
+ "dem": 4,
+ "goc_ranh": [
+  59.0,
+  117.0,
+  211.0,
+  341.0
+ ],
+ "vung_vo": {},
+ "khung": [
+  {
+   "goc": 359.5,
+   "vong": 1,
+   "la": 0,
+   "so_vung": 1
+  },
+  {
+   "goc": 88.3,
+   "vong": 1,
+   "la": 0,
+   "so_vung": 2
+  },
+  {
+   "goc": 179.5,
+   "vong": 1,
+   "la": 0,
+   "so_vung": 3
+  },
+  {
+   "goc": 268.3,
+   "vong": 1,
+   "la": 0,
+   "so_vung": 1
+  }
+ ],
+ "fft": 3,
+ "anh_vo": "anh/N2V4C3_27082026_CAM_DUOI_vo.jpg",
+ "anh_khung": "anh/N2V4C3_27082026_CAM_DUOI_khung.jpg",
+ "video": "video/N2V4C3_27082026_CAM_DUOI.mp4",
+ "giay": 98.0
+}

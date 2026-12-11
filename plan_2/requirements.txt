@@ -3,3 +3,4 @@ scipy
 opencv-python
 imageio-ffmpeg
 onnxruntime
+flask

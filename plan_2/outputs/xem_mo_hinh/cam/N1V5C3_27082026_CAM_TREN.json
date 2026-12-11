@@ -1,0 +1,138 @@
+{
+ "ten": "N1V5C3_27082026_CAM_TREN",
+ "qua": "N1V5C3",
+ "ngay": "27082026",
+ "dkey": "27082026",
+ "phien": "20260827-102510-e0d7",
+ "cam": "CAM_TREN",
+ "nhom": "dung4",
+ "fold": "1",
+ "mo_hinh": "fold1",
+ "GT": 4,
+ "hoc_nho": "0",
+ "so_hoc_nhan": 4,
+ "hoc_lep": [],
+ "dem": 4,
+ "goc_ranh": [
+  1.0,
+  109.0,
+  161.0,
+  269.0
+ ],
+ "vung_vo": {
+  "1": [
+   1,
+   0.839
+  ],
+  "2": [
+   2,
+   0.765
+  ],
+  "3": [
+   3,
+   0.864
+  ],
+  "4": [
+   4,
+   0.82
+  ]
+ },
+ "khung": [
+  {
+   "goc": 2.0,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.867,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.873,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 121.8,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.934,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.878,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.652,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 182.0,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 2,
+     "iou": 0.784,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.856,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 302.2,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 3,
+     "iou": 0.915,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.958,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  }
+ ],
+ "fft": null,
+ "anh_vo": "anh/N1V5C3_27082026_CAM_TREN_vo.jpg",
+ "anh_khung": "anh/N1V5C3_27082026_CAM_TREN_khung.jpg",
+ "video": "video/N1V5C3_27082026_CAM_TREN.mp4",
+ "giay": 74.5
+}

@@ -1,0 +1,152 @@
+{
+ "ten": "N1V3C3_27082026_CAM_DUOI",
+ "qua": "N1V3C3",
+ "ngay": "27082026",
+ "dkey": "27082026",
+ "phien": "20260827-113618-a5b7",
+ "cam": "CAM_DUOI",
+ "nhom": "goc",
+ "fold": "2",
+ "mo_hinh": "fold2",
+ "GT": 4,
+ "hoc_nho": "0",
+ "so_hoc_nhan": 4,
+ "hoc_lep": [],
+ "dem": 4,
+ "goc_ranh": [
+  77.0,
+  145.0,
+  243.0,
+  325.0
+ ],
+ "vung_vo": {
+  "1": [
+   2,
+   0.534
+  ],
+  "2": [
+   3,
+   0.886
+  ],
+  "3": [
+   4,
+   0.843
+  ],
+  "4": [
+   1,
+   0.828
+  ]
+ },
+ "khung": [
+  {
+   "goc": 1.9,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.804,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.507,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 182.3,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 2,
+     "iou": 0.505,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.892,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 302.4,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.835,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.932,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 267.7,
+   "vong": 2,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.41,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.679,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  }
+ ],
+ "fft": 4,
+ "anh_vo": "anh/N1V3C3_27082026_CAM_DUOI_vo.jpg",
+ "anh_khung": "anh/N1V3C3_27082026_CAM_DUOI_khung.jpg",
+ "video": "video/N1V3C3_27082026_CAM_DUOI.mp4",
+ "giay": 65.8
+}

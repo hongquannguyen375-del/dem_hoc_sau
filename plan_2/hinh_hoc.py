@@ -62,8 +62,8 @@ def main():
     have = {os.path.basename(p)[:-4] for p in glob.glob(os.path.join(c.CACHE, "*.npz"))}
     todo = [r for r in rows if f"{r['qua']}_{r['dkey']}_{a.cam}" not in have]
     print(f"{len(rows)} lan quet ({a.tap}), da co cache {len(rows) - len(todo)}, con thieu {len(todo)} ({a.cam})")
-    if todo and not os.path.isdir(c.tn.ROOT):
-        raise SystemExit(f"khong thay {c.tn.ROOT}: cam o du lieu (hoac dat bien moi truong DURIAN_ROOT) roi chay lai")
+    if todo and c.goc_du_lieu() is None:
+        raise SystemExit(c.KHONG_THAY_O)
     if a.toi_da:
         todo = todo[:a.toi_da]
     for i, r in enumerate(todo):

@@ -1,0 +1,16 @@
+{
+ "tao_luc": "2026-12-06 11:08:51",
+ "delta": 8.5,
+ "do_tan": 3.56,
+ "n": 75,
+ "n_trong_5do": 43,
+ "n_trong_15do": 64,
+ "n_lech_30do": 11,
+ "kiem_den": {
+  "n": 69,
+  "trung_vi": 0.26,
+  "p90": 0.59,
+  "lon_nhat": 0.9
+ },
+ "ghi_chu": "psi_DUOI = psi_TREN + delta (hang so, goc that cua goc_quay.py); hang chuan hoa trong [hang_0, hang_1], DUOI lat nguoc"
+}

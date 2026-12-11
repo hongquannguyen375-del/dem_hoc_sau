@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gán nhãn hộc</title>
+<link rel="stylesheet" href="/web/app.css">
+</head>
+<body>
+<header id="dau">
+  <div class="ten-app">Gán nhãn hộc sầu riêng</div>
+  <nav>
+    <button class="tab dang" data-tab="gan">Gán nhãn</button>
+    <button class="tab" data-tab="xuat">Xuất dữ liệu</button>
+  </nav>
+  <div id="tt-lan-quet">Chưa mở lần quét nào</div>
+</header>
+
+<main id="tab-gan">
+  <aside id="hang-doi">
+    <div class="hang">
+      <label>Đợt <select id="chon-dot"><option value="1">1 · 20 quả train đầu</option><option value="2">2</option><option value="3">3</option><option value="">Tất cả</option></select></label>
+      <span id="tien-do"></span>
+    </div>
+    <div class="thanh"><div id="thanh-tien-do"></div></div>
+    <ul id="ds-lan-quet"></ul>
+  </aside>
+
+  <section id="giua">
+    <div id="cong-cu">
+      <div class="nhom">
+        <button class="che-do dang" data-che-do="khoanh" title="Khoanh đa giác quanh 1 hộc (phím K)">✏️ Khoanh</button>
+        <button class="che-do" data-che-do="chon" title="Click vào vùng màu để chọn hộc (phím L)">👆 Chọn</button>
+        <button class="che-do" data-che-do="tay" title="Kéo cọ để xóa nhãn (phím E)">🧽 Tẩy</button>
+        <button class="che-do" data-che-do="muc" title="Tô lên chữ số / vết mực: kéo trái = tô, kéo phải = xóa (phím M)">🖌 Mực</button>
+      </div>
+      <div class="nhom">
+        <label title="Khoanh đè lên hộc đã có (phím D). Tắt: phần chồng tự cắt theo mép hộc cũ"><input type="checkbox" id="de"> Đè</label>
+        <label id="co-co" title="Cỡ cọ ([ và ])">Cọ <input type="range" id="co" min="3" max="60" value="12"></label>
+        <span id="so-chon" hidden title="Số gán sẵn cho vùng khoanh kế tiếp (chỉ 1 vùng). Click / Esc để bỏ"></span>
+      </div>
+      <div class="nhom">
+        <button id="hoan-tac" title="Hoàn tác (U hoặc Ctrl+Z)">↶ Hoàn tác</button>
+        <button id="lam-lai" title="Làm lại (Ctrl+Y)">↷ Làm lại</button>
+      </div>
+      <div class="nhom">
+        <button class="bat" id="tuong-phan" title="Tăng tương phản (phím C)">◐ Tương phản</button>
+        <button class="bat" id="an-mau" title="Ẩn lớp màu (phím H)">👁 Ẩn màu</button>
+        <button class="bat" id="goi-y" title="Hiện rãnh gợi ý từ nhãn plan_1 (phím G)">┆ Gợi ý rãnh</button>
+        <button id="phim-tat" title="Danh sách phím tắt">⌨ Phím tắt</button>
+      </div>
+    </div>
+
+    <div id="khung-wrap">
+      <canvas id="cv"></canvas>
+      <div id="dang-nap" hidden><div class="vong-xoay"></div><div id="dang-nap-chu">Đang nạp…</div></div>
+      <div id="trong" class="goi-y-trong">Chọn một lần quét ở cột bên trái để bắt đầu.</div>
+      <div id="o-chon-so" hidden>
+        <div class="tieu-de">Đây là hộc số…</div>
+        <div id="nut-so"></div>
+        <div id="goi-y-so"></div>
+        <div class="hang">
+          <button data-so="0" class="so-0">Không chắc</button>
+          <label><input type="checkbox" id="de-pop"> Đè</label>
+          <button id="huy-pop">Hủy</button>
+        </div>
+      </div>
+      <div id="trang-thai-khung"></div>
+    </div>
+
+    <div id="dieu-khien">
+      <button id="phat" title="Phát / dừng (Space)">▶</button>
+      <button id="lui10" title="Lùi 10° (Shift+←)">◀◀</button>
+      <button id="lui" title="Lùi 2° (←)">◀</button>
+      <button id="toi" title="Tới 2° (→)">▶</button>
+      <button id="toi10" title="Tới 10° (Shift+→)">▶▶</button>
+      <input type="range" id="tua" min="0" max="179" value="0">
+      <span id="goc">0°</span>
+      <span class="nhom-vong">Vòng <button class="vong dang" data-vong="1">1</button><button class="vong" data-vong="2">2</button></span>
+      <select id="toc-do" title="Tốc độ phát"><option value="8">chậm</option><option value="15" selected>vừa</option><option value="30">nhanh</option></select>
+      <button id="toi-trong" title="Tới góc train gợi ý tiếp theo (F)">⤳ Góc train tiếp</button>
+    </div>
+    <div id="vo-wrap" title="Bản đồ vỏ mở phẳng: ngang = góc 0–360°, dọc = dọc trục quả. Vạch đỏ = góc đang xem, vùng sáng = phần nhìn rõ. Click để tua tới góc đó.">
+      <canvas id="vo"></canvas>
+    </div>
+  </section>
+
+  <aside id="phai">
+    <section class="the" id="the-train">
+      <h3>Khung train <span id="train-dem"></span></h3>
+      <div id="khung-nay"></div>
+      <button id="nut-train" class="chinh" title="Đánh dấu / bỏ đánh dấu khung đang xem là khung train (phím T)">✓ Đánh dấu khung train</button>
+      <div id="goi-y-goc"></div>
+      <ul id="ds-train"></ul>
+    </section>
+    <section class="the">
+      <h3>Hộc <span id="hoc-gt"></span></h3>
+      <div class="phu"><div class="thanh"><div id="thanh-phu"></div></div><span id="phu-chu"></span></div>
+      <div id="kia-tt"></div>
+      <ul id="ds-hoc"></ul>
+      <div id="hoc-chon" hidden>
+        <div id="hoc-chon-ten"></div>
+        <div class="hang">Đổi thành <span id="doi-so"></span></div>
+        <div class="hang"><button id="lep-hoc" title="Hộc lép: vẫn khoanh vì nhìn thấy trên vỏ, nhưng không có múi nên không tính vào GT">Hộc lép (không có múi)</button></div>
+        <div class="hang"><button id="xoa-hoc" class="nguy">Xóa hộc này</button><button id="bo-chon">Bỏ chọn</button></div>
+      </div>
+    </section>
+    <section class="the">
+      <h3>Lịch sử thao tác</h3>
+      <ul id="ds-thao-tac"></ul>
+    </section>
+    <section class="the ket-thuc">
+      <button id="xong" class="chinh">✓ Xong lần quét</button>
+      <div class="hang"><button id="de-sau">⏸ Để sau</button><button id="loai" class="nguy">✗ Loại…</button></div>
+    </section>
+  </aside>
+</main>
+
+<main id="tab-xuat" hidden>
+  <section class="the rong">
+    <h2>Xuất dữ liệu train</h2>
+    <p>Lấy mọi lần quét đã <b>Xong</b> thuộc tập train, xuất các <b>khung train</b> (khoảng 6 khung mỗi quả). Nhãn là các đa giác bạn khoanh trên chính khung đó, chính xác tới pixel. Kết quả gồm ảnh đã xóa mực, mask 3 lớp (nền / thân hộc / ranh, cộng vùng bỏ qua), bản đồ vỏ gần đúng của từng quả, <code>meta.csv</code>, <code>nhan.json</code> và gói <code>du_lieu.zip</code> để tải lên Google Drive.</p>
+    <div class="hang"><button id="nut-xuat" class="chinh">⇩ Xuất dữ liệu train</button><button id="mo-thu-muc">📂 Mở thư mục</button></div>
+    <div id="xuat-kq"></div>
+    <pre id="xuat-log"></pre>
+    <img id="xuat-xem" alt="" hidden>
+  </section>
+</main>
+
+<div id="hop" hidden><div class="hop-noi"><div id="hop-chu"></div><div id="hop-nut" class="hang"></div></div></div>
+<div id="phim-hop" hidden><div class="hop-noi">
+  <h3>Phím tắt</h3>
+  <table>
+    <tr><td>Space</td><td>phát / dừng</td></tr>
+    <tr><td>← →, Shift+← →</td><td>lùi / tới 2° hoặc 10°</td></tr>
+    <tr><td>V</td><td>đổi vòng</td></tr>
+    <tr><td>F</td><td>tới góc train gợi ý tiếp theo</td></tr>
+    <tr><td>T</td><td>đánh dấu / bỏ khung train</td></tr>
+    <tr><td>K · L · E · M</td><td>chế độ Khoanh · Chọn · Tẩy · Mực</td></tr>
+    <tr><td>Click / kéo giữ chuột</td><td>thêm điểm / vẽ tự do quanh hộc</td></tr>
+    <tr><td>Enter, N, double-click</td><td>khép đa giác → chọn số hộc (Enter lần nữa = nhận số gợi ý)</td></tr>
+    <tr><td>Click phải, Backspace</td><td>xóa điểm cuối</td></tr>
+    <tr><td>Esc</td><td>hủy đa giác / bỏ số gán sẵn / bỏ chọn</td></tr>
+    <tr><td>1–9, 0</td><td>gán sẵn số cho vùng khoanh kế tiếp, chỉ 1 vùng (0 = không chắc)</td></tr>
+    <tr><td>D</td><td>bật / tắt Đè</td></tr>
+    <tr><td>[ ]</td><td>cỡ cọ</td></tr>
+    <tr><td>U, Ctrl+Z · Ctrl+Y</td><td>hoàn tác · làm lại</td></tr>
+    <tr><td>C · H · G</td><td>tương phản · ẩn màu · gợi ý rãnh</td></tr>
+    <tr><td>Lăn chuột</td><td>phóng to quanh con trỏ</td></tr>
+    <tr><td>Kéo chuột giữa, Shift+kéo</td><td>di chuyển ảnh</td></tr>
+  </table>
+  <div class="hang"><button id="dong-phim">Đóng</button></div>
+</div></div>
+<div id="bao"></div>
+<script src="/web/app.js"></script>
+</body>
+</html>

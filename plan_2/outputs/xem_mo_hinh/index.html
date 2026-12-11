@@ -1,0 +1,536 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mô hình tô hộc</title><style>
+:root{--nen:#f6f5f2;--the:#fff;--chu:#1d1d1b;--mo:#6b6a65;--vien:#e2e0da;--xanh:#1f7a4d;--do:#b3261e;--vang:#946200;
+--xanh-n:#e3f2ea;--do-n:#fbe7e5;--vang-n:#fbf0d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--nen:#171716;--the:#222220;--chu:#ecebe6;--mo:#a3a29c;
+--vien:#3a3936;--xanh:#6fd19c;--do:#ff8a80;--vang:#f2c14e;--xanh-n:#1d3328;--do-n:#3d2221;--vang-n:#3a3020}}
+*{box-sizing:border-box}body{margin:0;background:var(--nen);color:var(--chu);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:24px 16px 80px}h1{font-size:26px;margin:0 0 4px}h2{font-size:20px;margin:40px 0 12px;
+padding-top:12px;border-top:1px solid var(--vien)}h3{font-size:17px;margin:0}.mo{color:var(--mo)}
+.the{background:var(--the);border:1px solid var(--vien);border-radius:10px;padding:16px;margin:14px 0}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:6px 10px;border-bottom:1px solid var(--vien);
+text-align:left}th{font-weight:600;color:var(--mo);font-size:13px}.so{text-align:right}
+.chip{display:inline-block;padding:2px 9px;border-radius:99px;font-size:13px;font-weight:600;margin-left:8px}
+.ok{background:var(--xanh-n);color:var(--xanh)}.sai{background:var(--do-n);color:var(--do)}.vua{background:var(--vang-n);color:var(--vang)}
+.dau{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px}.kv{display:flex;flex-wrap:wrap;gap:4px 18px;margin:8px 0;font-size:14px}
+.kv b{font-variant-numeric:tabular-nums}.cam{margin-top:14px}.cam h4{margin:10px 0 6px;font-size:15px}
+img,video{max-width:100%;height:auto;border-radius:6px;display:block}.chu-thich{font-size:13px;color:var(--mo);margin:4px 0 10px}
+.nx{background:var(--nen);border-left:3px solid var(--mo);padding:8px 12px;margin:10px 0;border-radius:4px}
+.luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.o{background:var(--the);border:1px solid var(--vien);border-radius:8px;padding:10px 12px}.o .lon{font-size:24px;font-weight:700}
+.bang{max-width:640px;margin:8px 0 16px}.bang td.d{color:var(--xanh);font-weight:700}.bang td.s{color:var(--do);font-weight:700}
+h2+h3,.luoi+h3,div+h3{margin-top:18px}
+details summary{cursor:pointer;color:var(--mo);font-size:14px;margin:6px 0}.chu-giai span{display:inline-block;margin-right:14px}
+</style></head><body><main>
+<h1>Mô hình tự tô hộc sầu riêng</h1>
+<p class="mo">Mô hình u34_dot1 (U-Net ResNet34, 3 lớp: nền / thân hộc / rãnh), học từ 288 khung bạn đã khoanh của 20 quả đợt 1.
+Mỗi quả đợt 1 dưới đây được tô bằng mô hình <b>fold chưa từng thấy quả đó</b>. Quả chưa tô dùng mô hình toan_bo.
+Tập kiểm tra cuối chưa đụng tới.</p>
+<h2>Nhãn có giúp thuật toán nhìn đúng hộc không?</h2>
+<p>Cùng 40 camera / 20 quả đợt 1, so số đếm với GT (số hộc có múi):</p>
+<div class="luoi">
+<div class="o"><div class="mo">Đoán "luôn 5 hộc"</div><div class="lon">22/40 (55%)</div></div>
+<div class="o"><div class="mo">FFT plan_1 (không dùng nhãn)*</div><div class="lon">13/34 (38%)</div></div>
+<div class="o"><div class="mo">Mô hình học từ nhãn</div><div class="lon">34/40 (85%)</div></div>
+<div class="o"><div class="mo">Theo quả (2 camera cùng đúng)</div><div class="lon">17/20</div></div>
+</div>
+<p class="mo">* FFT plan_1 chỉ có kết quả cho 34/40 camera (3 quả chưa từng chạy FFT). Trên đúng
+34 camera đó, mô hình đúng 30/34 (88%).</p>
+<p>So với số hộc <b>nhìn thấy</b> bạn đã khoanh (gồm hộc lép): mô hình đúng 34/40 (85%) camera,
+17/20 quả. Ở mức điểm ảnh (khung của quả mô hình chưa thấy): thân hộc IoU 0.90;
+rãnh F1 0.46 với dung sai 3 px (precision 0.42, recall 0.50).</p>
+<div class="nx">Trả lời ngắn: có, nhãn đang giúp. (1) Đếm, đợt 1 (mô hình chưa thấy quả): trên cùng 34 camera, mô hình đúng GT 30/34; FFT plan_1 (không dùng nhãn) 13/34; đoán luôn 5 được 55%. (2) Nhìn: rãnh đỏ nằm đúng chỗ bạn vẽ ranh, từng hộc khớp hộc bạn khoanh (IoU thường 0,8–0,9). (3) Quả chưa tô, 12 quả (bảng dưới): 20/24 camera đúng GT. Trong đó có quả 6 hộc (chưa gặp khi học), 4 quả có hộc nhỏ và 2 ca khó (quả 2 hộc, quả nứt). 8 quả mà 2 camera cho cùng số thì đúng cả 8. Ở 4 quả 2 camera lệch nhau, luôn có 1 camera đúng; lỗi thường là thiếu rãnh (hộc hẹp, rãnh nông) nhiều hơn dư rãnh. Lưu ý: ở đợt 1 có 3 quả 2 camera cùng số mà vẫn sai GT (2 quả do hộc lép, 1 quả do mảng vỏ lạ), nên 2 camera khớp nhau chưa phải bảo đảm. Điểm yếu: hộc lép (chưa phân biệt được); mảng vỏ lạ màu, dây treo, nếp vỏ dễ bị nhầm thành rãnh; hộc rất hẹp bị gộp; số hộc ngoài 3–6. Nên tô thêm: quả 3 hộc, quả có mảng vỏ lạ, quả biết rõ hộc lép, quả có hộc nhỏ, quả treo bằng dây.</div>
+<h3>Quả chưa tô (mô hình toan_bo, chưa từng thấy các quả này)</h3>
+<div class="luoi">
+<div class="o"><div class="mo">Đoán "luôn 5 hộc"</div><div class="lon">14/24 (58%)</div></div>
+<div class="o"><div class="mo">FFT plan_1</div><div class="lon">10/18 (56%)</div></div>
+<div class="o"><div class="mo">Mô hình học từ nhãn</div><div class="lon">20/24 (83%)</div></div>
+<div class="o"><div class="mo">Theo quả (2 camera cùng đúng)</div><div class="lon">8/12</div></div>
+</div>
+<p class="mo">Trên 18 camera có FFT, mô hình đúng 16/18 (89%). Xanh = đúng GT, đỏ = sai.</p>
+<table class="bang"><tr><th>Quả</th><th>GT</th><th>Mô hình trên</th><th>Mô hình dưới</th><th>FFT trên</th><th>FFT dưới</th></tr>
+<tr><td>N2V13C2</td><td>4</td><td class="d">4</td><td class="d">4</td><td class="s">3</td><td class="d">4</td></tr><tr><td>N1V5C2</td><td>5</td><td class="d">5</td><td class="d">5</td><td class="s">4</td><td class="s">4</td></tr><tr><td>N1V8C1</td><td>5</td><td class="d">5</td><td class="s">4</td><td class="mo">–</td><td class="mo">–</td></tr><tr><td>N2V17C3</td><td>6</td><td class="d">6</td><td class="d">6</td><td class="s">4</td><td class="s">5</td></tr><tr><td>N1V3C1</td><td>4</td><td class="d">4</td><td class="d">4</td><td class="mo">–</td><td class="mo">–</td></tr><tr><td>N2V10C2</td><td>4</td><td class="d">4</td><td class="d">4</td><td class="d">4</td><td class="d">4</td></tr><tr><td>N2V6C3</td><td>5</td><td class="d">5</td><td class="d">5</td><td class="d">5</td><td class="d">5</td></tr><tr><td>N1V6C2_MOC</td><td>5</td><td class="s">6</td><td class="d">5</td><td class="s">3</td><td class="d">5</td></tr><tr><td>N1V8C2</td><td>5</td><td class="d">5</td><td class="d">5</td><td class="d">5</td><td class="s">4</td></tr><tr><td>N2V9C1</td><td>5</td><td class="d">5</td><td class="d">5</td><td class="d">5</td><td class="d">5</td></tr><tr><td>N1V4C2_BONUS</td><td>2</td><td class="d">2</td><td class="s">1</td><td class="mo">–</td><td class="mo">–</td></tr><tr><td>N2V4C3</td><td>5</td><td class="d">5</td><td class="s">4</td><td class="d">5</td><td class="s">3</td></tr></table>
+<details><summary>Cách đọc hình</summary><div class="chu-thich">
+<p><b>Ảnh khung</b> (mỗi hàng 1 khung): trái là hộc bạn khoanh, phải là hộc mô hình tô. Mô hình tô bằng cách lấy mỗi vùng liền
+của lớp "thân hộc" (bị rãnh cắt ra) làm 1 hộc, rồi ghép với hộc của bạn theo độ chồng (IoU) để cùng số, cùng màu.
+Vệt đỏ là xác suất rãnh của mô hình. Sọc tối là hộc lép. Xám sọc "?" là vùng mô hình tô mà không khớp hộc nào.</p>
+<p><b>Bản đồ vỏ</b> (cả vòng quả, trục ngang là góc 0–360°, trục dọc là dọc thân quả): dải trên là nhãn của bạn, dải giữa là hộc
+mô hình (chia vỏ theo các rãnh mô hình tìm được), dải dưới là xác suất rãnh trên vỏ (vạch xanh = rãnh được đếm, 2 vạch trắng
+= dải 20–80% chiều dài dùng để đếm). Bản đồ chỉ lấy phần vỏ nhìn gần thẳng (±15°).</p>
+<p><b>Video</b> (vòng 1, 4°/khung): trái là nhãn của bạn chiếu từ bản đồ vỏ (gần đúng, lệch vài px), phải là hộc mô hình
+chiếu từ bản đồ vỏ cộng xác suất rãnh của chính khung đó.</p></div></details>
+<h2>Đếm đúng, rãnh rõ</h2>
+<div class="the"><div class="dau"><h3>N2V7C2 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>5</b></span>
+<span>Bạn khoanh (nhìn thấy) <b>5</b></span>
+<span>Hộc lép đã đánh dấu <b>không</b></span>
+<span>Mô hình đếm (trên / dưới) <b>5 / 5</b></span><span>FFT plan_1 <b>5 / 5</b></span>
+<span class='mo'>mô hình fold3</span></div>
+<div class="nx">Ví dụ tốt nhất. 5 vùng hộc của mô hình trùng 5 hộc bạn khoanh trên bản đồ vỏ (IoU 0,81–0,94). Rãnh đỏ nằm đúng đường bạn vẽ. Chỗ sai nhỏ: ở khung thứ 3 của camera trên, một rãnh không chạy hết tới mép quả, nên trên khung đó mảnh hộc 2 bị gộp vào hộc 3. Cộng cả vòng quay thì vẫn đếm đúng 5.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 5, bạn khoanh 5</h4>
+<img loading="lazy" src="anh/N2V7C2_27082026_CAM_TREN_khung.jpg" alt="khung N2V7C2_27082026_CAM_TREN">
+<div class="chu-thich">Góc 2°, vòng 1: hộc 1: IoU 0.91; hộc 2: bỏ sót; hộc 5: IoU 0.96<br>Góc 122°, vòng 1: hộc 1: IoU 0.84; hộc 2: IoU 0.91; hộc 3: IoU 0.90<br>Góc 182°, vòng 1: hộc 2: IoU 0.68; hộc 3: IoU 0.93; hộc 4: IoU 0.83<br>Góc 302°, vòng 1: hộc 4: IoU 0.93; hộc 5: IoU 0.92, bị tách</div>
+<img loading="lazy" src="anh/N2V7C2_27082026_CAM_TREN_vo.jpg" alt="ban do vo N2V7C2_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 5°, 71°, 133°, 213°, 293°. vùng 1 → hộc 1 (IoU 0.83); vùng 2 → hộc 2 (IoU 0.81); vùng 3 → hộc 3 (IoU 0.92); vùng 4 → hộc 4 (IoU 0.92); vùng 5 → hộc 5 (IoU 0.94)</div>
+<video src="video/N2V7C2_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 5, bạn khoanh 5</h4>
+<img loading="lazy" src="anh/N2V7C2_27082026_CAM_DUOI_khung.jpg" alt="khung N2V7C2_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 2°, vòng 1: hộc 1: IoU 0.89; hộc 4: bỏ sót; hộc 5: IoU 0.90<br>Góc 122°, vòng 1: hộc 1: IoU 0.75; hộc 2: IoU 0.65; hộc 3: bỏ sót<br>Góc 182°, vòng 1: hộc 2: IoU 0.74; hộc 3: IoU 0.81; hộc 4: IoU 0.50<br>Góc 302°, vòng 1: hộc 4: IoU 0.90; hộc 5: IoU 0.88</div>
+<img loading="lazy" src="anh/N2V7C2_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N2V7C2_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 21°, 85°, 147°, 229°, 313°. vùng 1 → hộc 1 (IoU 0.82); vùng 2 → hộc 2 (IoU 0.90); vùng 3 → hộc 3 (IoU 0.88); vùng 4 → hộc 4 (IoU 0.87); vùng 5 → hộc 5 (IoU 0.86)</div>
+<video src="video/N2V7C2_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<h2>Đếm đúng, quả 4 hộc</h2>
+<div class="the"><div class="dau"><h3>N1V5C3 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>4</b></span>
+<span>Bạn khoanh (nhìn thấy) <b>4</b></span>
+<span>Hộc lép đã đánh dấu <b>không</b></span>
+<span>Mô hình đếm (trên / dưới) <b>4 / 4</b></span><span>FFT plan_1 <b>– / –</b></span>
+<span class='mo'>mô hình fold1</span></div>
+<div class="nx">Quả 4 hộc. Cả 4 hộc khớp: IoU trên bản đồ vỏ 0,77–0,92, trên khung trung bình 0,85. FFT plan_1 chưa chạy quả này.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 4, bạn khoanh 4</h4>
+<img loading="lazy" src="anh/N1V5C3_27082026_CAM_TREN_khung.jpg" alt="khung N1V5C3_27082026_CAM_TREN">
+<div class="chu-thich">Góc 2°, vòng 1: hộc 1: IoU 0.87; hộc 4: IoU 0.87<br>Góc 122°, vòng 1: hộc 1: IoU 0.93; hộc 2: IoU 0.88; hộc 3: IoU 0.65<br>Góc 182°, vòng 1: hộc 2: IoU 0.78; hộc 3: IoU 0.86<br>Góc 302°, vòng 1: hộc 3: IoU 0.92; hộc 4: IoU 0.96</div>
+<img loading="lazy" src="anh/N1V5C3_27082026_CAM_TREN_vo.jpg" alt="ban do vo N1V5C3_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 1°, 109°, 161°, 269°. vùng 1 → hộc 1 (IoU 0.84); vùng 2 → hộc 2 (IoU 0.77); vùng 3 → hộc 3 (IoU 0.86); vùng 4 → hộc 4 (IoU 0.82)</div>
+<video src="video/N1V5C3_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 4, bạn khoanh 4</h4>
+<img loading="lazy" src="anh/N1V5C3_27082026_CAM_DUOI_khung.jpg" alt="khung N1V5C3_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 2°, vòng 1: hộc 1: bỏ sót; hộc 4: IoU 0.64<br>Góc 122°, vòng 1: hộc 1: IoU 0.91; hộc 2: IoU 0.81; hộc 3: bỏ sót<br>Góc 182°, vòng 1: hộc 1: bỏ sót; hộc 2: IoU 0.86; hộc 3: IoU 0.87<br>Góc 302°, vòng 1: hộc 3: IoU 0.89; hộc 4: IoU 0.92</div>
+<img loading="lazy" src="anh/N1V5C3_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V5C3_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 13°, 119°, 193°, 283°. vùng 1 → hộc 1 (IoU 0.92); vùng 2 → hộc 2 (IoU 0.92); vùng 3 → hộc 3 (IoU 0.85); vùng 4 → hộc 4 (IoU 0.82)</div>
+<video src="video/N1V5C3_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<h2>Đếm đúng nhưng rãnh mờ</h2>
+<div class="the"><div class="dau"><h3>N2V5C1 <span class="mo">(28082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>4</b></span>
+<span>Bạn khoanh (nhìn thấy) <b>4</b></span>
+<span>Hộc lép đã đánh dấu <b>không</b></span>
+<span>Mô hình đếm (trên / dưới) <b>4 / 4</b></span><span>FFT plan_1 <b>3 / 3</b></span>
+<span class='mo'>mô hình fold0</span></div>
+<div class="nx">Rãnh quả này mờ, phần cuống và đáy sẫm màu chiếm nhiều chỗ. Trên từng khung, mô hình hay bỏ sót 1 hộc (IoU khung chỉ khoảng 0,55–0,6) vì rãnh không cắt kín. Nhờ cộng dồn 90 khung trên bản đồ vỏ, cả 2 camera vẫn đếm đúng 4. FFT plan_1 đếm 3 ở cả 2 camera.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 4, bạn khoanh 4</h4>
+<img loading="lazy" src="anh/N2V5C1_28082026_CAM_TREN_khung.jpg" alt="khung N2V5C1_28082026_CAM_TREN">
+<div class="chu-thich">Góc 2°, vòng 1: hộc 1: bỏ sót; hộc 4: IoU 0.32<br>Góc 122°, vòng 1: hộc 1: bỏ sót; hộc 2: IoU 0.69; hộc 3: IoU 0.35; 1 vùng thừa (?)<br>Góc 182°, vòng 1: hộc 2: bỏ sót; hộc 3: IoU 0.56<br>Góc 302°, vòng 1: hộc 1: bỏ sót; hộc 3: IoU 0.82; hộc 4: IoU 0.80</div>
+<img loading="lazy" src="anh/N2V5C1_28082026_CAM_TREN_vo.jpg" alt="ban do vo N2V5C1_28082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 5°, 87°, 177°, 295°. vùng 1 → hộc 1 (IoU 0.57); vùng 2 → hộc 2 (IoU 0.77); vùng 3 → hộc 3 (IoU 0.87); vùng 4 → hộc 4 (IoU 0.50)</div>
+<video src="video/N2V5C1_28082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 4, bạn khoanh 4</h4>
+<img loading="lazy" src="anh/N2V5C1_28082026_CAM_DUOI_khung.jpg" alt="khung N2V5C1_28082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: hộc 1: IoU 0.38; hộc 3: bỏ sót; hộc 4: IoU 0.75<br>Góc 120°, vòng 1: hộc 1: bỏ sót; hộc 2: IoU 0.41; hộc 3: bỏ sót; hộc 4: bỏ sót<br>Góc 180°, vòng 1: hộc 2: bỏ sót; hộc 3: IoU 0.57<br>Góc 300°, vòng 1: hộc 3: IoU 0.61; hộc 4: bỏ sót</div>
+<img loading="lazy" src="anh/N2V5C1_28082026_CAM_DUOI_vo.jpg" alt="ban do vo N2V5C1_28082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 19°, 95°, 177°, 301°. vùng 1 → hộc 1 (IoU 0.73); vùng 2 → hộc 2 (IoU 0.81); vùng 3 → hộc 3 (IoU 0.85); vùng 4 → hộc 4 (IoU 0.73)</div>
+<video src="video/N2V5C1_28082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<h2>Sửa được nhờ chỉ dùng khung nhìn thẳng (±15° thay vì ±35°)</h2>
+<div class="the"><div class="dau"><h3>N1V3C3 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>4</b></span>
+<span>Bạn khoanh (nhìn thấy) <b>4</b></span>
+<span>Hộc lép đã đánh dấu <b>không</b></span>
+<span>Mô hình đếm (trên / dưới) <b>4 / 4</b></span><span>FFT plan_1 <b>3 / 4</b></span>
+<span class='mo'>mô hình fold2</span></div>
+<div class="nx">Trước đây, khi dùng cả phần vỏ nhìn xiên (±35°), một rãnh bị nhân đôi nên đếm 5 và 3. Chỉ dùng phần nhìn thẳng (±15°) thì rãnh gọn: cả 2 camera đếm đúng 4, và 4 vùng khớp 4 hộc của bạn (IoU vỏ 0,53–0,90).</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 4, bạn khoanh 4</h4>
+<img loading="lazy" src="anh/N1V3C3_27082026_CAM_TREN_khung.jpg" alt="khung N1V3C3_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: hộc 1: IoU 0.93; hộc 2: IoU 0.81<br>Góc 120°, vòng 1: hộc 1: IoU 0.51; hộc 2: IoU 0.80; hộc 3: IoU 0.84<br>Góc 180°, vòng 1: hộc 2: IoU 0.87; hộc 3: IoU 0.91; hộc 4: bỏ sót<br>Góc 300°, vòng 1: hộc 1: IoU 0.78; hộc 4: IoU 0.79</div>
+<img loading="lazy" src="anh/N1V3C3_27082026_CAM_TREN_vo.jpg" alt="ban do vo N1V3C3_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 53°, 135°, 217°, 291°. vùng 1 → hộc 2 (IoU 0.82); vùng 2 → hộc 3 (IoU 0.87); vùng 3 → hộc 4 (IoU 0.85); vùng 4 → hộc 1 (IoU 0.90)</div>
+<video src="video/N1V3C3_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 4, bạn khoanh 4</h4>
+<img loading="lazy" src="anh/N1V3C3_27082026_CAM_DUOI_khung.jpg" alt="khung N1V3C3_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 2°, vòng 1: hộc 1: IoU 0.80; hộc 2: bỏ sót; hộc 4: IoU 0.51<br>Góc 182°, vòng 1: hộc 2: IoU 0.51; hộc 3: IoU 0.89; hộc 4: bỏ sót<br>Góc 302°, vòng 1: hộc 1: IoU 0.83; hộc 4: IoU 0.93<br>Góc 268°, vòng 2: hộc 1: IoU 0.41; hộc 3: bỏ sót; hộc 4: IoU 0.68</div>
+<img loading="lazy" src="anh/N1V3C3_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V3C3_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 77°, 145°, 243°, 325°. vùng 1 → hộc 2 (IoU 0.53); vùng 2 → hộc 3 (IoU 0.89); vùng 3 → hộc 4 (IoU 0.84); vùng 4 → hộc 1 (IoU 0.83)</div>
+<video src="video/N1V3C3_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<h2>Đếm sai</h2>
+<div class="the"><div class="dau"><h3>N1V13C1 <span class="mo">(28082026)</span></h3>
+<span class="chip sai">trên: sai</span>
+<span class="chip sai">dưới: sai</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>3</b></span>
+<span>Bạn khoanh (nhìn thấy) <b>3</b></span>
+<span>Hộc lép đã đánh dấu <b>không</b></span>
+<span>Mô hình đếm (trên / dưới) <b>4 / 4</b></span><span>FFT plan_1 <b>– / –</b></span>
+<span class='mo'>mô hình fold0</span></div>
+<div class="nx">Đếm 4 thay vì 3 ở cả 2 camera. Ảnh khung cho thấy lý do: gần cuống có một mảng gai sẫm, khác màu, mà bạn để là &quot;không chắc&quot; (xám sọc trên bản đồ vỏ của bạn). Mô hình thấy rãnh bao quanh mảng này và tách nó thành một hộc riêng: vùng &quot;?&quot;, không khớp hộc nào của bạn. Ba hộc còn lại khớp. Cần thêm quả có mảng lạ như vậy, hoặc bạn xem lại mảng đó là gì, để mô hình học.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 4, bạn khoanh 3</h4>
+<img loading="lazy" src="anh/N1V13C1_28082026_CAM_TREN_khung.jpg" alt="khung N1V13C1_28082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: hộc 1: IoU 0.49; hộc 3: IoU 0.79; 1 vùng thừa (?)<br>Góc 120°, vòng 1: hộc 1: IoU 0.98<br>Góc 300°, vòng 1: hộc 1: bỏ sót; hộc 2: IoU 0.55; hộc 3: IoU 0.91; 1 vùng thừa (?)<br>Góc 260°, vòng 2: hộc 2: bỏ sót; hộc 3: IoU 0.49</div>
+<img loading="lazy" src="anh/N1V13C1_28082026_CAM_TREN_vo.jpg" alt="ban do vo N1V13C1_28082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 25°, 195°, 287°, 329°. vùng 1 → hộc 1 (IoU 0.83); vùng 2 → hộc 2 (IoU 0.66); vùng 3 → hộc 3 (IoU 0.63); vùng 4 → không khớp hộc nào</div>
+<video src="video/N1V13C1_28082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 4, bạn khoanh 3</h4>
+<img loading="lazy" src="anh/N1V13C1_28082026_CAM_DUOI_khung.jpg" alt="khung N1V13C1_28082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: hộc 1: IoU 0.89; hộc 2: bỏ sót; hộc 3: IoU 0.55<br>Góc 60°, vòng 1: hộc 1: IoU 0.93; hộc 3: IoU 0.70<br>Góc 210°, vòng 1: hộc 1: IoU 0.88; hộc 2: IoU 0.56; hộc 3: bỏ sót<br>Góc 300°, vòng 1: hộc 2: bỏ sót; hộc 3: IoU 0.63</div>
+<img loading="lazy" src="anh/N1V13C1_28082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V13C1_28082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 45°, 81°, 197°, 277°. vùng 1 → không khớp hộc nào; vùng 2 → hộc 1 (IoU 0.67); vùng 3 → hộc 2 (IoU 0.60); vùng 4 → hộc 3 (IoU 0.78)</div>
+<video src="video/N1V13C1_28082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<h2>Có hộc lép: mô hình ra đúng GT (bỏ qua hộc lép)</h2>
+<div class="the"><div class="dau"><h3>N1V12C1 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>5</b></span>
+<span>Bạn khoanh (nhìn thấy) <b>6</b></span>
+<span>Hộc lép đã đánh dấu <b>4</b></span>
+<span>Mô hình đếm (trên / dưới) <b>5 / 5</b></span><span>FFT plan_1 <b>4 / 3</b></span>
+<span>Hộc nhỏ (sheet) <b>2</b></span>
+<span class='mo'>mô hình fold1</span></div>
+<div class="nx">Bạn khoanh 6 (hộc 4 lép), GT 5, mô hình đếm 5. Nhưng không phải mô hình &quot;biết&quot; hộc lép. Hộc 4 chỉ là một mảnh nhỏ ở đầu quả, nằm ngoài dải 20–80% chiều dài dùng để đếm, nên bản đồ vỏ không có nó. Camera trên: 5 vùng khớp đúng hộc 1, 2, 3, 5, 6. Camera dưới thì gộp hộc 3 với hộc 4.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 5, bạn khoanh 6</h4>
+<img loading="lazy" src="anh/N1V12C1_27082026_CAM_TREN_khung.jpg" alt="khung N1V12C1_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: hộc 1: IoU 0.90; hộc 6: IoU 0.77<br>Góc 120°, vòng 1: hộc 1: IoU 0.76; hộc 2: IoU 0.79; hộc 3: IoU 0.49; hộc 4 (lép): bỏ sót<br>Góc 240°, vòng 1: hộc 1: bỏ sót; hộc 3: IoU 0.55; hộc 4 (lép): bỏ sót; hộc 5: IoU 0.54; hộc 6: bỏ sót<br>Góc 175°, vòng 2: hộc 2: bỏ sót; hộc 3: IoU 0.64; hộc 4 (lép): bỏ sót; hộc 5: IoU 0.83; hộc 6: bỏ sót</div>
+<img loading="lazy" src="anh/N1V12C1_27082026_CAM_TREN_vo.jpg" alt="ban do vo N1V12C1_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 77°, 141°, 193°, 253°, 341°. vùng 1 → hộc 2 (IoU 0.84); vùng 2 → hộc 3 (IoU 0.89); vùng 3 → hộc 5 (IoU 0.93); vùng 4 → hộc 6 (IoU 0.95); vùng 5 → hộc 1 (IoU 0.93)</div>
+<video src="video/N1V12C1_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 5, bạn khoanh 6</h4>
+<img loading="lazy" src="anh/N1V12C1_27082026_CAM_DUOI_khung.jpg" alt="khung N1V12C1_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: hộc 1: IoU 0.90; hộc 5: IoU 0.87<br>Góc 120°, vòng 1: hộc 1: IoU 0.79; hộc 2: IoU 0.80; hộc 3: IoU 0.59; hộc 4 (lép): bỏ sót<br>Góc 240°, vòng 1: hộc 3: bỏ sót; hộc 4 (lép): IoU 0.48; hộc 5: IoU 0.61; hộc 6: bỏ sót<br>Góc 357°, vòng 1: hộc 1: IoU 0.94; hộc 6: IoU 0.93</div>
+<img loading="lazy" src="anh/N1V12C1_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V12C1_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 97°, 157°, 207°, 265°, 353°. vùng 1 → hộc 2 (IoU 0.80); vùng 2 → hộc 4 (IoU 0.43); vùng 3 → hộc 5 (IoU 0.59); vùng 4 → hộc 6 (IoU 0.77); vùng 5 → hộc 1 (IoU 0.86)</div>
+<video src="video/N1V12C1_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<h2>Có hộc lép: mô hình đếm cả hộc lép</h2>
+<div class="the"><div class="dau"><h3>N2V7C3 <span class="mo">(28082026)</span></h3>
+<span class="chip vua">trên: đúng số nhìn thấy, khác GT</span>
+<span class="chip vua">dưới: đúng số nhìn thấy, khác GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>4</b></span>
+<span>Bạn khoanh (nhìn thấy) <b>5</b></span>
+<span>Hộc lép đã đánh dấu <b>4</b></span>
+<span>Mô hình đếm (trên / dưới) <b>5 / 5</b></span><span>FFT plan_1 <b>3 / 5</b></span>
+<span class='mo'>mô hình fold2</span></div>
+<div class="nx">Bạn khoanh 5 (hộc 4 lép), GT 4, mô hình đếm 5. Hộc lép này dài gần hết quả và có rãnh rõ hai bên (hình vòng ở 225–300° trên bản đồ rãnh), nên mô hình coi nó như hộc thường: cả 5 vùng khớp 5 hộc của bạn. Chỉ nhìn vỏ thì mô hình chưa tách được hộc lép. Cần thêm quả biết rõ hộc lép, hoặc dấu hiệu khác như độ phồng, kích thước.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 5, bạn khoanh 5</h4>
+<img loading="lazy" src="anh/N2V7C3_28082026-1_CAM_TREN_khung.jpg" alt="khung N2V7C3_28082026-1_CAM_TREN">
+<div class="chu-thich">Góc 1°, vòng 1: hộc 1: IoU 0.93; hộc 5: IoU 0.93<br>Góc 120°, vòng 1: hộc 1: IoU 0.52; hộc 2: IoU 0.88; hộc 3: IoU 0.62<br>Góc 180°, vòng 1: hộc 2: IoU 0.87; hộc 3: IoU 0.94; hộc 4 (lép): IoU 0.71; hộc 5: bỏ sót<br>Góc 300°, vòng 1: hộc 1: bỏ sót; hộc 4 (lép): IoU 0.70; hộc 5: IoU 0.91, bị tách</div>
+<img loading="lazy" src="anh/N2V7C3_28082026-1_CAM_TREN_vo.jpg" alt="ban do vo N2V7C3_28082026-1_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 85°, 169°, 221°, 271°, 349°. vùng 1 → hộc 2 (IoU 0.90); vùng 2 → hộc 3 (IoU 0.69); vùng 3 → hộc 4 (IoU 0.64); vùng 4 → hộc 5 (IoU 0.84); vùng 5 → hộc 1 (IoU 0.85)</div>
+<video src="video/N2V7C3_28082026-1_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 5, bạn khoanh 5</h4>
+<img loading="lazy" src="anh/N2V7C3_28082026-1_CAM_DUOI_khung.jpg" alt="khung N2V7C3_28082026-1_CAM_DUOI">
+<div class="chu-thich">Góc 2°, vòng 1: hộc 1: IoU 0.94; hộc 5: IoU 0.92<br>Góc 122°, vòng 1: hộc 1: IoU 0.80; hộc 2: IoU 0.93; hộc 3: IoU 0.81<br>Góc 242°, vòng 1: hộc 3: IoU 0.92; hộc 4 (lép): IoU 0.72; hộc 5: bỏ sót<br>Góc 330°, vòng 1: hộc 1: IoU 0.61; hộc 4 (lép): IoU 0.67; hộc 5: IoU 0.86</div>
+<img loading="lazy" src="anh/N2V7C3_28082026-1_CAM_DUOI_vo.jpg" alt="ban do vo N2V7C3_28082026-1_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 1°, 83°, 163°, 235°, 289°. vùng 1 → hộc 1 (IoU 0.92); vùng 2 → hộc 2 (IoU 0.92); vùng 3 → hộc 3 (IoU 0.93); vùng 4 → hộc 4 (IoU 0.87); vùng 5 → hộc 5 (IoU 0.88)</div>
+<video src="video/N2V7C3_28082026-1_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<h2>Hộc lép chưa biết là hộc nào</h2>
+<div class="the"><div class="dau"><h3>N1V11C3 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>4</b></span>
+<span>Bạn khoanh (nhìn thấy) <b>5</b></span>
+<span>Hộc lép đã đánh dấu <b>không</b></span>
+<span>Mô hình đếm (trên / dưới) <b>4 / 4</b></span><span>FFT plan_1 <b>4 / 4</b></span>
+<span class='mo'>mô hình fold3</span></div>
+<div class="nx">Bạn khoanh 5, GT 4, chưa biết hộc 1 hay hộc 2 lép. Mô hình đếm 4. Trên bản đồ vỏ, hộc 2 chỉ chiếm phần trên của quả: nó ngắn và nằm &quot;trên&quot; hộc 1, nên ranh giới 1|2 chạy ngang (vạch sáng nằm ngang ở 0–60° trên bản đồ rãnh). Cách đếm theo góc không tính đường ngang, nên mô hình gộp hộc 2 vào hộc 3 (camera trên) hoặc gộp hộc 1 với hộc 2 (camera dưới). Hộc ngắn như hộc 2 hay là hộc nhỏ hoặc hộc lép; đây chỉ là gợi ý, chưa phải kết luận.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 4, bạn khoanh 5</h4>
+<img loading="lazy" src="anh/N1V11C3_27082026_CAM_TREN_khung.jpg" alt="khung N1V11C3_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: hộc 1: IoU 0.80; hộc 2: IoU 0.66; hộc 3: IoU 0.46; hộc 5: IoU 0.92<br>Góc 120°, vòng 1: hộc 1: IoU 0.70; hộc 2: IoU 0.81; hộc 3: IoU 0.97<br>Góc 180°, vòng 1: hộc 3: IoU 0.93; hộc 4: IoU 0.90<br>Góc 300°, vòng 1: hộc 1: IoU 0.70; hộc 2: bỏ sót; hộc 4: IoU 0.73; hộc 5: IoU 0.90</div>
+<img loading="lazy" src="anh/N1V11C3_27082026_CAM_TREN_vo.jpg" alt="ban do vo N1V11C3_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 69°, 193°, 269°, 359°. vùng 1 → hộc 3 (IoU 0.76); vùng 2 → hộc 4 (IoU 0.87); vùng 3 → hộc 5 (IoU 0.88); vùng 4 → hộc 1 (IoU 0.79)</div>
+<video src="video/N1V11C3_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 4, bạn khoanh 5</h4>
+<img loading="lazy" src="anh/N1V11C3_27082026_CAM_DUOI_khung.jpg" alt="khung N1V11C3_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: hộc 1: IoU 0.77; hộc 2: IoU 0.95; hộc 3: bỏ sót; hộc 5: IoU 0.91<br>Góc 120°, vòng 1: hộc 1: bỏ sót; hộc 2: IoU 0.55; hộc 3: IoU 0.92<br>Góc 179°, vòng 1: hộc 3: IoU 0.94; hộc 4: IoU 0.89<br>Góc 300°, vòng 1: hộc 1: bỏ sót; hộc 2: IoU 0.68; hộc 4: IoU 0.78; hộc 5: IoU 0.88</div>
+<img loading="lazy" src="anh/N1V11C3_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V11C3_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 7°, 81°, 205°, 283°. vùng 1 → không khớp hộc nào; vùng 2 → hộc 3 (IoU 0.63); vùng 3 → hộc 4 (IoU 0.80); vùng 4 → hộc 5 (IoU 0.89)</div>
+<video src="video/N1V11C3_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<div class="the"><div class="dau"><h3>N1V4C1-MOC <span class="mo">(27082026)</span></h3>
+<span class="chip vua">trên: đúng số nhìn thấy, khác GT</span>
+<span class="chip vua">dưới: đúng số nhìn thấy, khác GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>5</b></span>
+<span>Bạn khoanh (nhìn thấy) <b>6</b></span>
+<span>Hộc lép đã đánh dấu <b>không</b></span>
+<span>Mô hình đếm (trên / dưới) <b>6 / 6</b></span><span>FFT plan_1 <b>3 / 3</b></span>
+<span class='mo'>mô hình fold4</span></div>
+<div class="nx">Bạn khoanh 6, GT 5, chưa biết hộc 3 hay hộc 4 lép. Mô hình đếm 6 ở cả 2 camera, nhưng chia khác bạn. Hộc 3 của bạn (hẹp, khoảng 25°) không có vùng tương ứng. Ngược lại, mô hình tách ra một vùng nhỏ &quot;?&quot; ở rãnh chéo giữa hộc 1 và hộc 2, nơi rãnh hiện thành 2 vệt song song. Vậy con số 6 trùng số hộc nhìn thấy một phần là do may. Mô hình không tách được hộc 3, là hộc hẹp; gợi ý hộc 3 có thể là hộc lép.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 6, bạn khoanh 6</h4>
+<img loading="lazy" src="anh/N1V4C1-MOC_27082026_CAM_TREN_khung.jpg" alt="khung N1V4C1-MOC_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: hộc 1: IoU 0.83; hộc 2: IoU 0.88; hộc 6: IoU 0.84<br>Góc 120°, vòng 1: hộc 1: bỏ sót; hộc 2: bỏ sót; hộc 3: bỏ sót; hộc 4: IoU 0.35; hộc 5: IoU 0.58; hộc 6: bỏ sót<br>Góc 228°, vòng 1: hộc 4: bỏ sót; hộc 5: bỏ sót; hộc 6: IoU 0.49<br>Góc 318°, vòng 1: hộc 1: IoU 0.74; hộc 6: IoU 0.82</div>
+<img loading="lazy" src="anh/N1V4C1-MOC_27082026_CAM_TREN_vo.jpg" alt="ban do vo N1V4C1-MOC_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 55°, 81°, 117°, 163°, 231°, 311°. vùng 1 → hộc 2 (IoU 0.45); vùng 2 → không khớp hộc nào; vùng 3 → hộc 4 (IoU 0.67); vùng 4 → hộc 5 (IoU 0.76); vùng 5 → hộc 6 (IoU 0.88); vùng 6 → hộc 1 (IoU 0.68)</div>
+<video src="video/N1V4C1-MOC_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 6, bạn khoanh 6</h4>
+<img loading="lazy" src="anh/N1V4C1-MOC_27082026_CAM_DUOI_khung.jpg" alt="khung N1V4C1-MOC_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: hộc 1: IoU 0.68; hộc 2: IoU 0.81; hộc 6: bỏ sót<br>Góc 120°, vòng 1: hộc 2: bỏ sót; hộc 3: IoU 0.44; hộc 4: bỏ sót; hộc 5: bỏ sót<br>Góc 180°, vòng 1: hộc 3: bỏ sót; hộc 4: IoU 0.66; hộc 5: IoU 0.91<br>Góc 300°, vòng 1: hộc 1: IoU 0.51; hộc 5: IoU 0.69; hộc 6: IoU 0.81</div>
+<img loading="lazy" src="anh/N1V4C1-MOC_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V4C1-MOC_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: nhãn của bạn; giữa: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 37°, 111°, 137°, 179°, 273°, 345°. vùng 1 → hộc 2 (IoU 0.56); vùng 2 → không khớp hộc nào; vùng 3 → hộc 4 (IoU 0.77); vùng 4 → hộc 5 (IoU 0.91); vùng 5 → hộc 6 (IoU 0.91); vùng 6 → hộc 1 (IoU 0.87)</div>
+<video src="video/N1V4C1-MOC_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái nhãn của bạn, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<h2>Quả chưa tô: mô hình toan_bo tự tô (chưa từng thấy các quả này)</h2>
+<div class="the"><div class="dau"><h3>N2V13C2 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>4</b></span>
+<span>Mô hình đếm (trên / dưới) <b>4 / 4</b></span><span>FFT plan_1 <b>3 / 4</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Quả chưa tô, 4 hộc. Mô hình toan_bo đếm 4 ở cả 2 camera (đúng GT). Rãnh trên các khung rõ và liền. FFT plan_1 đếm 3 và 4.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 4</h4>
+<img loading="lazy" src="anh/N2V13C2_27082026_CAM_TREN_khung.jpg" alt="khung N2V13C2_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 1 vùng hộc</div>
+<img loading="lazy" src="anh/N2V13C2_27082026_CAM_TREN_vo.jpg" alt="ban do vo N2V13C2_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 75°, 183°, 289°, 345°. </div>
+<video src="video/N2V13C2_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 4</h4>
+<img loading="lazy" src="anh/N2V13C2_27082026_CAM_DUOI_khung.jpg" alt="khung N2V13C2_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 360°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 1 vùng hộc</div>
+<img loading="lazy" src="anh/N2V13C2_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N2V13C2_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 3°, 99°, 179°, 303°. </div>
+<video src="video/N2V13C2_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<div class="the"><div class="dau"><h3>N1V5C2 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>5</b></span>
+<span>Mô hình đếm (trên / dưới) <b>5 / 5</b></span><span>FFT plan_1 <b>4 / 4</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Quả chưa tô, 5 hộc. Đếm 5 ở cả 2 camera (đúng GT). FFT plan_1 đếm 4 ở cả 2 camera.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N1V5C2_27082026_CAM_TREN_khung.jpg" alt="khung N1V5C2_27082026_CAM_TREN">
+<div class="chu-thich">Góc 360°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 1 vùng hộc</div>
+<img loading="lazy" src="anh/N1V5C2_27082026_CAM_TREN_vo.jpg" alt="ban do vo N1V5C2_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 73°, 149°, 203°, 265°, 349°. </div>
+<video src="video/N1V5C2_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N1V5C2_27082026_CAM_DUOI_khung.jpg" alt="khung N1V5C2_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 1 vùng hộc</div>
+<img loading="lazy" src="anh/N1V5C2_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V5C2_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 19°, 103°, 175°, 205°, 283°. </div>
+<video src="video/N1V5C2_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<div class="the"><div class="dau"><h3>N1V8C1 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip sai">dưới: GT 5</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>5</b></span>
+<span>Mô hình đếm (trên / dưới) <b>5 / 4</b></span><span>FFT plan_1 <b>– / –</b></span>
+<span>Hộc nhỏ (sheet) <b>2</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Quả chưa tô, GT 5, có 2 hộc nhỏ (theo sheet). Camera trên đếm 5: một hộc nhỏ hiện thành vùng tam giác (số 4) chỉ ở nửa dưới quả, kẹp giữa 2 rãnh chụm lại. Camera dưới đếm 4: thiếu một rãnh gần vùng hộc nhỏ, và phần đầu quả trên bản đồ của camera dưới bị trống vì không có khung nhìn thẳng. Hộc nhỏ vẫn là điểm yếu.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N1V8C1_27082026_CAM_TREN_khung.jpg" alt="khung N1V8C1_27082026_CAM_TREN">
+<div class="chu-thich">Góc 360°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 3 vùng hộc</div>
+<img loading="lazy" src="anh/N1V8C1_27082026_CAM_TREN_vo.jpg" alt="ban do vo N1V8C1_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 67°, 163°, 257°, 315°, 349°. </div>
+<video src="video/N1V8C1_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 4</h4>
+<img loading="lazy" src="anh/N1V8C1_27082026_CAM_DUOI_khung.jpg" alt="khung N1V8C1_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 360°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 267°, vòng 1: mô hình thấy 3 vùng hộc</div>
+<img loading="lazy" src="anh/N1V8C1_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V8C1_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 73°, 181°, 267°, 325°. </div>
+<video src="video/N1V8C1_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<div class="the"><div class="dau"><h3>N2V17C3 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>6</b></span>
+<span>Mô hình đếm (trên / dưới) <b>6 / 6</b></span><span>FFT plan_1 <b>4 / 5</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Quả 6 hộc, loại mô hình chưa từng thấy khi học (đợt 1 không có quả nào 6 hộc có múi). Mô hình vẫn vẽ rãnh sạch, đếm 6 ở cả 2 camera, và số hộc giữ nhất quán giữa các khung. FFT plan_1 đếm 4 và 5 (FFT chỉ ra được từ 3 đến 5).</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 6</h4>
+<img loading="lazy" src="anh/N2V17C3_27082026_CAM_TREN_khung.jpg" alt="khung N2V17C3_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 3 vùng hộc</div>
+<img loading="lazy" src="anh/N2V17C3_27082026_CAM_TREN_vo.jpg" alt="ban do vo N2V17C3_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 69°, 135°, 203°, 245°, 323°, 355°. </div>
+<video src="video/N2V17C3_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 6</h4>
+<img loading="lazy" src="anh/N2V17C3_27082026_CAM_DUOI_khung.jpg" alt="khung N2V17C3_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 3 vùng hộc</div>
+<img loading="lazy" src="anh/N2V17C3_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N2V17C3_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 21°, 89°, 157°, 217°, 267°, 317°. </div>
+<video src="video/N2V17C3_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<h2>Quả chưa tô, kiểm thêm: rút ngẫu nhiên theo nhóm 4 hộc / 5 hộc / 5 hộc có hộc nhỏ</h2>
+<div class="the"><div class="dau"><h3>N1V3C1 <span class="mo">(28082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>4</b></span>
+<span>Mô hình đếm (trên / dưới) <b>4 / 4</b></span><span>FFT plan_1 <b>– / –</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Quả 4 hộc, đúng ở cả 2 camera. Bốn rãnh rõ, cách nhau gần đều (camera trên 83°, 153°, 229°, 321°). FFT plan_1 chưa chạy quả này.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 4</h4>
+<img loading="lazy" src="anh/N1V3C1_28082026_CAM_TREN_khung.jpg" alt="khung N1V3C1_28082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 3 vùng hộc</div>
+<img loading="lazy" src="anh/N1V3C1_28082026_CAM_TREN_vo.jpg" alt="ban do vo N1V3C1_28082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 83°, 153°, 229°, 321°. </div>
+<video src="video/N1V3C1_28082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 4</h4>
+<img loading="lazy" src="anh/N1V3C1_28082026_CAM_DUOI_khung.jpg" alt="khung N1V3C1_28082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 2 vùng hộc</div>
+<img loading="lazy" src="anh/N1V3C1_28082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V3C1_28082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 83°, 159°, 239°, 343°. </div>
+<video src="video/N1V3C1_28082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<div class="the"><div class="dau"><h3>N2V10C2 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>4</b></span>
+<span>Mô hình đếm (trên / dưới) <b>4 / 4</b></span><span>FFT plan_1 <b>4 / 4</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Quả 4 hộc, đúng ở cả 2 camera. FFT cũng đúng (4 / 4).</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 4</h4>
+<img loading="lazy" src="anh/N2V10C2_27082026_CAM_TREN_khung.jpg" alt="khung N2V10C2_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 2 vùng hộc</div>
+<img loading="lazy" src="anh/N2V10C2_27082026_CAM_TREN_vo.jpg" alt="ban do vo N2V10C2_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 57°, 165°, 271°, 345°. </div>
+<video src="video/N2V10C2_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 4</h4>
+<img loading="lazy" src="anh/N2V10C2_27082026_CAM_DUOI_khung.jpg" alt="khung N2V10C2_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 2 vùng hộc</div>
+<img loading="lazy" src="anh/N2V10C2_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N2V10C2_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 1°, 73°, 183°, 287°. </div>
+<video src="video/N2V10C2_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<div class="the"><div class="dau"><h3>N2V6C3 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>5</b></span>
+<span>Mô hình đếm (trên / dưới) <b>5 / 5</b></span><span>FFT plan_1 <b>5 / 5</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Quả 5 hộc, đúng ở cả 2 camera. Rãnh cách nhau đều (~70°). FFT cũng đúng.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N2V6C3_27082026_CAM_TREN_khung.jpg" alt="khung N2V6C3_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 3 vùng hộc</div>
+<img loading="lazy" src="anh/N2V6C3_27082026_CAM_TREN_vo.jpg" alt="ban do vo N2V6C3_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 3°, 81°, 151°, 221°, 299°. </div>
+<video src="video/N2V6C3_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N2V6C3_27082026_CAM_DUOI_khung.jpg" alt="khung N2V6C3_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 3 vùng hộc</div>
+<img loading="lazy" src="anh/N2V6C3_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N2V6C3_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 17°, 81°, 167°, 237°, 311°. </div>
+<video src="video/N2V6C3_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<div class="the"><div class="dau"><h3>N1V6C2_MOC <span class="mo">(27082026)</span></h3>
+<span class="chip sai">trên: GT 5</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>5</b></span>
+<span>Mô hình đếm (trên / dưới) <b>6 / 5</b></span><span>FFT plan_1 <b>3 / 5</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Camera dưới đúng 5. Camera trên đếm 6, dư 1: trên bản đồ vỏ có 2 vệt chéo gần song song, cách nhau 26° (59° và 85°), trong khi camera dưới chỉ thấy 1 vệt ở chỗ đó. Ảnh khung cho thấy mô hình vẽ một rãnh chạy giữa hộc nhưng không tới mép quả, sát sợi dây treo màu trắng (quả treo bằng móc và dây). Có thể dây treo hoặc nếp vỏ bị nhầm thành rãnh; chưa chắc là cái nào. FFT camera trên ra 3.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 6</h4>
+<img loading="lazy" src="anh/N1V6C2_MOC_27082026_CAM_TREN_khung.jpg" alt="khung N1V6C2_MOC_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 1 vùng hộc</div>
+<img loading="lazy" src="anh/N1V6C2_MOC_27082026_CAM_TREN_vo.jpg" alt="ban do vo N1V6C2_MOC_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 59°, 85°, 119°, 189°, 231°, 333°. </div>
+<video src="video/N1V6C2_MOC_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N1V6C2_MOC_27082026_CAM_DUOI_khung.jpg" alt="khung N1V6C2_MOC_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 269°, vòng 1: mô hình thấy 1 vùng hộc</div>
+<img loading="lazy" src="anh/N1V6C2_MOC_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V6C2_MOC_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 9°, 63°, 137°, 201°, 271°. </div>
+<video src="video/N1V6C2_MOC_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<div class="the"><div class="dau"><h3>N1V8C2 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>5</b></span>
+<span>Mô hình đếm (trên / dưới) <b>5 / 5</b></span><span>FFT plan_1 <b>5 / 4</b></span>
+<span>Hộc nhỏ (sheet) <b>2</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Quả 5 hộc, có 2 hộc nhỏ (theo sheet), đúng ở cả 2 camera. Trên bản đồ camera dưới, hộc nhỏ hiện thành hình chữ U: 2 rãnh chụm lại ở đầu quả (khoảng 45–95°), và mô hình vẫn tách được thành hộc riêng.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N1V8C2_27082026_CAM_TREN_khung.jpg" alt="khung N1V8C2_27082026_CAM_TREN">
+<div class="chu-thich">Góc 360°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 2 vùng hộc</div>
+<img loading="lazy" src="anh/N1V8C2_27082026_CAM_TREN_vo.jpg" alt="ban do vo N1V8C2_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 15°, 81°, 163°, 225°, 333°. </div>
+<video src="video/N1V8C2_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N1V8C2_27082026_CAM_DUOI_khung.jpg" alt="khung N1V8C2_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 2 vùng hộc</div>
+<img loading="lazy" src="anh/N1V8C2_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V8C2_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 45°, 93°, 157°, 245°, 343°. </div>
+<video src="video/N1V8C2_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<div class="the"><div class="dau"><h3>N2V9C1 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip ok">dưới: đúng GT</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>5</b></span>
+<span>Mô hình đếm (trên / dưới) <b>5 / 5</b></span><span>FFT plan_1 <b>5 / 5</b></span>
+<span>Hộc nhỏ (sheet) <b>2</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Quả 5 hộc, có 2 hộc nhỏ, đúng ở cả 2 camera. Giống N1V8C2: hộc nhỏ là vùng giữa 2 rãnh chụm lại ở một đầu quả. FFT cũng đúng.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N2V9C1_27082026_CAM_TREN_khung.jpg" alt="khung N2V9C1_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 2 vùng hộc</div>
+<img loading="lazy" src="anh/N2V9C1_27082026_CAM_TREN_vo.jpg" alt="ban do vo N2V9C1_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 71°, 139°, 201°, 275°, 359°. </div>
+<video src="video/N2V9C1_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N2V9C1_27082026_CAM_DUOI_khung.jpg" alt="khung N2V9C1_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 3 vùng hộc</div>
+<img loading="lazy" src="anh/N2V9C1_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N2V9C1_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 25°, 79°, 153°, 215°, 303°. </div>
+<video src="video/N2V9C1_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<h2>Quả chưa tô, ca khó: quả 2 hộc duy nhất và quả nứt</h2>
+<div class="the"><div class="dau"><h3>N1V4C2_BONUS <span class="mo">(28082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip sai">dưới: GT 2</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>2</b></span>
+<span>Mô hình đếm (trên / dưới) <b>2 / 1</b></span><span>FFT plan_1 <b>– / –</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Ca khó: quả 2 hộc duy nhất trong dữ liệu. Đợt 1 chỉ có quả 3–6 hộc nên mô hình chưa từng gặp. Quả méo, có một rãnh rất sâu (vệt chữ Y trên khung 3) và một rãnh đối diện rất nông. Camera trên đếm đúng 2, nhưng rãnh thứ hai (319°) chỉ hiện rất mờ. Camera dưới không thấy rãnh thứ hai nên ra 1. Quả treo bằng nhiều sợi dây quấn quanh, nhưng mô hình không nhầm dây thành rãnh.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 2</h4>
+<img loading="lazy" src="anh/N1V4C2_BONUS_28082026_CAM_TREN_khung.jpg" alt="khung N1V4C2_BONUS_28082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 3 vùng hộc</div>
+<img loading="lazy" src="anh/N1V4C2_BONUS_28082026_CAM_TREN_vo.jpg" alt="ban do vo N1V4C2_BONUS_28082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 209°, 319°. </div>
+<video src="video/N1V4C2_BONUS_28082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 1</h4>
+<img loading="lazy" src="anh/N1V4C2_BONUS_28082026_CAM_DUOI_khung.jpg" alt="khung N1V4C2_BONUS_28082026_CAM_DUOI">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 2 vùng hộc</div>
+<img loading="lazy" src="anh/N1V4C2_BONUS_28082026_CAM_DUOI_vo.jpg" alt="ban do vo N1V4C2_BONUS_28082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 215°. </div>
+<video src="video/N1V4C2_BONUS_28082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<div class="the"><div class="dau"><h3>N2V4C3 <span class="mo">(27082026)</span></h3>
+<span class="chip ok">trên: đúng GT</span>
+<span class="chip sai">dưới: GT 5</span>
+</div><div class="kv">
+<span>GT (hộc có múi) <b>5</b></span>
+<span>Mô hình đếm (trên / dưới) <b>5 / 4</b></span><span>FFT plan_1 <b>5 / 3</b></span>
+<span class='mo'>mô hình toan_bo</span></div>
+<div class="nx">Ca khó: quả nứt, chính là quả bạn đã đổi ra khỏi đợt 1 vì hộc khó nhìn. Camera trên đúng 5. Camera dưới ra 4: camera trên có một hộc hẹp (rãnh ở 185° và 231°, chỉ cách 46°), còn camera dưới chỉ thấy 1 rãnh ở khoảng đó (211°), nên hai hộc bị gộp. FFT camera dưới ra 3.</div>
+<div class="cam"><h4>Camera trên: mô hình đếm 5</h4>
+<img loading="lazy" src="anh/N2V4C3_27082026_CAM_TREN_khung.jpg" alt="khung N2V4C3_27082026_CAM_TREN">
+<div class="chu-thich">Góc 0°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 2 vùng hộc</div>
+<img loading="lazy" src="anh/N2V4C3_27082026_CAM_TREN_vo.jpg" alt="ban do vo N2V4C3_27082026_CAM_TREN">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 37°, 101°, 185°, 231°, 325°. </div>
+<video src="video/N2V4C3_27082026_CAM_TREN.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+<div class="cam"><h4>Camera dưới: mô hình đếm 4</h4>
+<img loading="lazy" src="anh/N2V4C3_27082026_CAM_DUOI_khung.jpg" alt="khung N2V4C3_27082026_CAM_DUOI">
+<div class="chu-thich">Góc 360°, vòng 1: mô hình thấy 1 vùng hộc<br>Góc 88°, vòng 1: mô hình thấy 2 vùng hộc<br>Góc 180°, vòng 1: mô hình thấy 3 vùng hộc<br>Góc 268°, vòng 1: mô hình thấy 1 vùng hộc</div>
+<img loading="lazy" src="anh/N2V4C3_27082026_CAM_DUOI_vo.jpg" alt="ban do vo N2V4C3_27082026_CAM_DUOI">
+<div class="chu-thich">Bản đồ vỏ: trên: hộc mô hình; dưới: xác suất rãnh. Rãnh đếm được ở 59°, 117°, 211°, 341°. </div>
+<video src="video/N2V4C3_27082026_CAM_DUOI.mp4" controls loop muted playsinline preload="metadata"></video><div class="chu-thich">Video vòng 1: trái ảnh gốc, phải hộc mô hình + rãnh (đỏ).</div></div>
+</div>
+<p class="mo">Tạo bởi xem_mo_hinh.py, 11/12/2026 18:59.</p></main></body></html>

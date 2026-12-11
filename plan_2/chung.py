@@ -72,6 +72,15 @@ def ghi_bo_qua(qua, ngay, phien, ly_do):
     ghi_csv(BO_QUA_P2, rows, ["qua", "ngay", "phien", "ly_do"])
 
 
+# Thu muc dat sai ten tren o du lieu -> khoa GT dung. 28082026/N1V4C2_BONUS: sync.json ghi sample_id N1V4C1_MOC_BONUS,
+# nguoi dung xac nhan 2026-12-06 (GT "TAN-N1-V4-C1-F( Bonus)" = 2 hoc).
+DOI_TEN_GT = {"N1V4C2_BONUS": "N1V4C1_BONUS"}
+
+
+def gt_key(sid):
+    return DOI_TEN_GT.get(sid) or tn.gt_key(sid)
+
+
 def danh_sach_lan_quet():
     """Moi lan quet co GT: dict(sid, ngay, phien, dkey, key, gt, gt_nho, nhom, fft_tren, fft_duoi).
 
@@ -84,7 +93,7 @@ def danh_sach_lan_quet():
                     (None, os.path.join(PLAN1, "outputs", "kiem_tra", "ket_qua.csv"))):
         for r in _doc_csv(p):
             k = (r["sample_id"], r["day"], r["session"])
-            s = scans.setdefault(k, dict(sid=k[0], ngay=k[1], phien=k[2], key=tn.gt_key(k[0]),
+            s = scans.setdefault(k, dict(sid=k[0], ngay=k[1], phien=k[2], key=gt_key(k[0]),
                                          nhom=nhom or r["nhom"]))
             s["fft_" + ("tren" if r["cam"] == "CAM_TREN" else "duoi")] = int(r["n_fft"])
     out = []
@@ -109,8 +118,24 @@ def ten(s, cam):
     return f"{s['sid']}_{s['dkey']}_{cam}"
 
 
+def goc_du_lieu():
+    """Thu muc DurianScan hien tai. tn.ROOT chi duoc do 1 lan luc import -> o ngoai cam sau / doi ky tu (E: -> F:)
+    trong luc server dang chay thi do lai. Khong thay o nao -> None."""
+    if not os.path.isdir(tn.ROOT):
+        moi = tn._find_root()
+        if not os.path.isdir(moi):
+            return None
+        print(f"[o du lieu] {tn.ROOT} -> {moi}", flush=True)
+        tn.ROOT = moi
+    return tn.ROOT
+
+
+KHONG_THAY_O = ("không tìm thấy thư mục DurianScan trên ổ nào (đã dò E, F, G, H, I, J, D): cắm ổ dữ liệu rồi mở lại "
+                "lần quét (hoặc đặt biến môi trường DURIAN_ROOT)")
+
+
 def thu_muc(s, cam=None):
-    d = os.path.join(tn.ROOT, s["ngay"], s["sid"], s["phien"])
+    d = os.path.join(goc_du_lieu() or tn.ROOT, s["ngay"], s["sid"], s["phien"])
     return os.path.join(d, cam) if cam else d
 
 
@@ -148,10 +173,52 @@ def bang_mau(n):
     return [base[i % len(base)] for i in range(n)]
 
 
-class HinhHoc:
-    """Hinh hoc 1 camera tu cache ranh_video (truc, chu ky, hieu chinh goc nhin, goc mep tung hang)."""
+# Ban kinh mat vo / ban kinh bong qua dung trong phep chieu. GIU 1.0 (nhu plan_1). 2026-11-18: do bang van gai
+# (do_lech_chieu.py --k, phase correlation) tung goi y k ~0.85, NHUNG moc that tren vo (3 chu so muc N1V10C3, do
+# qua tung buoc 2 do) cho k = 1 khop nhat (k 0.85 sai gap ~1.5-2 lan) -> van gai bi thi sai cua gai, khong tin.
+# Nhan web luu da giac PIXEL tung khung -> doi K_VO sau nay khong phai to lai.
+K_VO = 1.0
 
-    def __init__(self, name):
+
+def vo_trong(lim, k):
+    """Goc mep bong lim (do, tung hang) -> (goc mep cua mat vo ban kinh k x, he so ban kinh mep tren anh) theo dung
+    mo hinh phoi canh cua dem_ghep.f_of_phi: cos(lim') = k cos(lim), R'_anh / R_anh = k sin(lim) / sin(lim')."""
+    lim2 = np.degrees(np.arccos(np.clip(k * np.cos(np.radians(lim)), -1.0, 1.0)))
+    return lim2, k * np.sin(np.radians(lim)) / np.sin(np.radians(lim2))
+
+
+GOC_QUAY = os.path.join(OUT, "goc_quay")             # goc quay that tung khung video (goc_quay.py)
+NHAN_VO = os.path.join(OUT, "nhan_vo")               # nhan web (nhan_vo.py)
+
+
+def bang_goc(name):
+    """(t, theta tong cong 0..~720) tung khung video do tu anh (goc_quay.py; 0 = luc qua bat dau xoay), None neu chua do."""
+    p = os.path.join(GOC_QUAY, name + ".npz")
+    if not os.path.exists(p):
+        return None
+    z = np.load(p)
+    return z["t"], z["theta"].astype(np.float64)
+
+
+def nguon_goc(name):
+    r = next((r for r in _doc_csv(os.path.join(OUT, "goc_quay.csv")) if r["ten"] == name), None)
+    return (r.get("nguon") or "KHONG CHAC") if r else "cu"      # do roi nhung chua goc_quay --sua -> chua chac
+
+
+def tinh_lech_vo(goc, t0, P):
+    """psi_moi (goc that) = psi_cu (360 (t - t0) / P) + lech_vo, do o doan quay deu."""
+    t, th = goc
+    k = (th > 120) & (th < 600)
+    return float(np.degrees(np.angle(np.exp(1j * np.radians(th[k] - 360.0 * (t[k] - t0) / P)).mean())))
+
+
+class HinhHoc:
+    """Hinh hoc 1 camera tu cache ranh_video (truc, chu ky, hieu chinh goc nhin, goc mep tung hang).
+
+    ru / rd truyen vao cac ham luon la ban kinh BONG qua do tren anh (rv.do_mep); phep chieu dung mat vo
+    ban kinh k_vo x bong (phi_up / phi_dn = goc mep cua mat vo, s_up / s_dn = he so ban kinh)."""
+
+    def __init__(self, name, k_vo=None):
         p = os.path.join(CACHE, name + ".npz")
         if not os.path.exists(p):
             p = os.path.join(CACHE_P1, name + ".npz")
@@ -164,12 +231,29 @@ class HinhHoc:
         self.cols = z["cols"]
         self.n_rows = len(self.cols)
         self.n_rev = len(z["vien_tren"])
-        self.phi_up, self.phi_dn = rv.limb_angles(z)
+        # goc that (goc_quay.py). Cac ban do trong cache (dem, vien) van theo goc cu theta_cu = 360 (t - t0) / P:
+        # psi_moi = psi_cu + lech_vo (hang so o doan quay deu)
+        self.goc, self.lech_vo = bang_goc(name), 0.0
+        if self.goc is not None:
+            self.n_rev = 2
+            self.lech_vo = tinh_lech_vo(self.goc, self.t0, self.P)
+        self.lim_up_bong, self.lim_dn_bong = rv.limb_angles(z)
+        self.dat_k(K_VO if k_vo is None else k_vo)
         s = WW / 256.0
         self.geo = AxisGeo(m["a"], m["b"] * s, self.cols.astype(np.float64) * s, (WH, WW))
         self.mx, self.my, u = rv.rect_maps(self.geo, self.D0)
         self.ucol = np.clip(np.round(self.geo.u_cols - self.geo.u_cols[0]).astype(int), 0, len(u) - 1)
         self._z = z
+
+    def dat_k(self, k):
+        """Dat ban kinh mat vo = k x ban kinh bong qua (k = 1: nhu plan_1)."""
+        self.k_vo = float(k)
+        self.phi_up, self.s_up = vo_trong(self.lim_up_bong, self.k_vo)
+        self.phi_dn, self.s_dn = vo_trong(self.lim_dn_bong, self.k_vo)
+
+    def r_vo(self, ru, rd):
+        """Ban kinh bong (tung hang) -> ban kinh mep cua mat vo tren anh."""
+        return np.asarray(ru, np.float64) * self.s_up, np.asarray(rd, np.float64) * self.s_dn
 
     def mep(self, img960):
         """Ban kinh mep tren / duoi (px 960x720) tung hang cua frame; (None, None) neu khong thay qua."""
@@ -191,7 +275,7 @@ class HinhHoc:
         j = np.clip(np.round(jf), 0, n - 1).astype(np.int64)
         duoi = d > 0
         lim = np.where(duoi, self.phi_dn[j], self.phi_up[j])
-        R = np.where(duoi, rd[j], ru[j])
+        R = np.where(duoi, rd[j] * self.s_dn[j], ru[j] * self.s_up[j])
         with np.errstate(all="ignore"):
             f = d / R
         ok = np.isfinite(f) & (np.abs(f) <= 1.0)
@@ -209,7 +293,8 @@ class HinhHoc:
 
     def chieu(self, g, theta, ru, rd):
         """Ranh {'rows', 'ang'} (toa do vo) -> (diem Nx2 tren anh 960x720, nhin thay N)."""
-        return rv.chieu_ranh(g, theta, ru, rd, self.geo, self.sigma, self.phi_up, self.phi_dn)
+        ru2, rd2 = self.r_vo(ru, rd)
+        return rv.chieu_ranh(g, theta, ru2, rd2, self.geo, self.sigma, self.phi_up, self.phi_dn)
 
     def net_ve_vo(self, pts960, theta, ru, rd):
         """Duong gap khuc (px 960x720) -> {'rows', 'ang', 'goc', 'gan_mep'} (giong gan_nhan.doi_net)."""
@@ -244,20 +329,25 @@ class HinhHoc:
         giu = [g for g in gr if all(abs(float(wrap180(g["goc"] - a))) >= 8.0 for a in sai)]
         if not nhan:                       # chua gan nhan o plan_1 -> ranh thuat toan chua ai kiem: khong dung
             giu = []
-        return [dict(rows=np.asarray(g["rows"]), ang=np.asarray(g["ang"]), goc=float(g["goc"])) for g in list(nhan) + giu]
+        return [dict(rows=np.asarray(g["rows"]), ang=(np.asarray(g["ang"]) + self.lech_vo) % 360.0,
+                     goc=float((g["goc"] + self.lech_vo) % 360.0)) for g in list(nhan) + giu]
 
 
 class LanQuet(HinhHoc):
     """1 camera cua 1 lan quet: hinh hoc + frame video (960x720, moi o `buoc` do moi vong giu 1 frame)."""
 
-    def __init__(self, s, cam, buoc=2.0, nap=True):
+    def __init__(self, s, cam, buoc=2.0, nap=True, k_vo=None):
         self.s, self.cam = s, cam
-        super().__init__(ten(s, cam))
-        self.camdir = thu_muc(s, cam)
+        super().__init__(ten(s, cam), k_vo)
         self.buoc = buoc
         self.frames = {}
         if nap:
             self.nap_frame()
+
+    @property
+    def camdir(self):
+        """Tinh lai moi lan dung: o ngoai doi ky tu trong luc lan quet dang mo van doc duoc anh goc."""
+        return thu_muc(self.s, self.cam)
 
     def nap_frame(self):
         """Doc rgb.mp4 1 luot; moi o (vong, buoc do) giu frame gan tam nhat: anh 960x720 (JPEG trong RAM), chi so
@@ -268,30 +358,49 @@ class LanQuet(HinhHoc):
         cap.set(cv2.CAP_PROP_ORIENTATION_AUTO, 0)
         n_vid = int(cap.get(cv2.CAP_PROP_FRAME_COUNT))
         nb = int(round(360 / self.buoc))
+        da_to = {int(k) for k in (doc_json(os.path.join(NHAN_VO, self.name + ".json")) or {}).get("khung", {})}
+        giu = []                                          # khung nguoi da to: luon giu, du goc khong trung o
+        i_dau = int(np.argmax(self.goc[1] > 0.7)) if self.goc is not None else 0   # khung bat dau xoay
         vi = 0
         while cap.grab():
             fi = vi
             di = min(len(t) - 1, int(round(vi * (len(t) - 1) / max(1, n_vid - 1))))
             vi += 1
             tt = float(t[di])
-            if tt < self.t0 or tt >= self.t1:
+            if self.goc is not None:                      # goc that: 0 = luc qua bat dau xoay
+                tong = float(self.goc[1][min(fi, len(self.goc[1]) - 1)])
+                # truoc khi xoay: chi lay khung dung yen ngay truoc do; sau khi dung (>= 719 do): bo
+                ngoai = fi < i_dau - 3 or tong >= 719.0
+                rev = min(self.n_rev - 1, int(tong // 360.0))
+                theta = tong % 360.0
+            else:
+                ngoai = tt < self.t0 or tt >= self.t1 or int((tt - self.t0) // self.P) >= self.n_rev
+                rev = int(np.clip((tt - self.t0) // self.P, 0, self.n_rev - 1))
+                theta = 360.0 * (tt - self.t0) / self.P % 360.0
+            if ngoai and fi not in da_to:
                 continue
-            rev = int((tt - self.t0) // self.P)
-            if rev >= self.n_rev:
-                continue
-            theta = 360.0 * (tt - self.t0) / self.P % 360.0
             b = int(round(theta / self.buoc)) % nb
             dist = abs(float(wrap180(theta - b * self.buoc)))
             old = self.frames.get((rev, b))
-            if old is not None and old["dist"] <= dist:
+            if fi not in da_to and old is not None and old["dist"] <= dist:
                 continue
             img = cv2.resize(cap.retrieve()[1], (WW, WH), interpolation=cv2.INTER_AREA)
             ru, rd = self.mep(img)
             if ru is None:
                 continue
-            self.frames[(rev, b)] = dict(dist=dist, fi=fi, tt=tt, theta=theta, vong=rev + 1, ru=ru, rd=rd,
-                                         jpg=cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 92])[1])
+            f = dict(dist=dist, fi=fi, tt=tt, theta=theta, vong=rev + 1, ru=ru, rd=rd,
+                     jpg=cv2.imencode(".jpg", img, [cv2.IMWRITE_JPEG_QUALITY, 92])[1])
+            if fi in da_to:
+                giu.append(f)
+            else:
+                self.frames[(rev, b)] = f
         cap.release()
+        co = set()
+        for f in sorted(giu, key=lambda f: f["dist"]):    # 2 khung da to cung 1 o -> o trong gan nhat
+            rev = f["vong"] - 1
+            b = min((b for b in range(nb) if (rev, b) not in co), key=lambda b: abs(float(wrap180(f["theta"] - b * self.buoc))))
+            self.frames[(rev, b)] = f
+            co.add((rev, b))
         self.n_vid = n_vid
         print(f"  {self.name}: da nap {len(self.frames)} frame ({time.time() - t_run:.0f}s)", flush=True)
 

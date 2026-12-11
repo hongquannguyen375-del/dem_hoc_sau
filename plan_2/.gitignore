@@ -8,3 +8,10 @@ outputs/du_lieu/
 outputs/du_lieu.zip
 # anh xem truoc khi to (sinh lai duoc)
 outputs/nhan_vung/khung/*_xem.jpg
+# mo hinh onnx (~98 MB/file, ban goc tren Google Drive MyDrive/dem_hoc_sau/mo_hinh) va zip tai tu Drive
+outputs/mo_hinh/**/*.onnx
+outputs/mo_hinh-*.zip
+# xac suat ranh tung khung / ban do vo, video (sinh lai bang dem_hoc_ml.py, xem_mo_hinh.py)
+outputs/dem_ml/**/*.npz
+outputs/xem_mo_hinh/khung/
+outputs/xem_mo_hinh/video/

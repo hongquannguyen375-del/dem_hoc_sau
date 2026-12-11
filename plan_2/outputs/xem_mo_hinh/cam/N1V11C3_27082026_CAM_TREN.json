@@ -1,0 +1,166 @@
+{
+ "ten": "N1V11C3_27082026_CAM_TREN",
+ "qua": "N1V11C3",
+ "ngay": "27082026",
+ "dkey": "27082026",
+ "phien": "20260827-090212-ef25",
+ "cam": "CAM_TREN",
+ "nhom": "lep_chua_ro",
+ "fold": "3",
+ "mo_hinh": "fold3",
+ "GT": 4,
+ "hoc_nho": "0",
+ "so_hoc_nhan": 5,
+ "hoc_lep": [],
+ "dem": 4,
+ "goc_ranh": [
+  69.0,
+  193.0,
+  269.0,
+  359.0
+ ],
+ "vung_vo": {
+  "1": [
+   3,
+   0.758
+  ],
+  "2": [
+   4,
+   0.874
+  ],
+  "3": [
+   5,
+   0.883
+  ],
+  "4": [
+   1,
+   0.785
+  ]
+ },
+ "khung": [
+  {
+   "goc": 0.0,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.798,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.662,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.463,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 5,
+     "iou": 0.917,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 119.5,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.701,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.815,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.967,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 180.1,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 3,
+     "iou": 0.934,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.896,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 300.2,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.697,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.728,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 5,
+     "iou": 0.901,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  }
+ ],
+ "fft": 4,
+ "anh_vo": "anh/N1V11C3_27082026_CAM_TREN_vo.jpg",
+ "anh_khung": "anh/N1V11C3_27082026_CAM_TREN_khung.jpg",
+ "video": "video/N1V11C3_27082026_CAM_TREN.mp4",
+ "giay": 74.5
+}

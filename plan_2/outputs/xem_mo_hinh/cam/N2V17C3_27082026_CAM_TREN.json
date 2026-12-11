@@ -1,0 +1,56 @@
+{
+ "ten": "N2V17C3_27082026_CAM_TREN",
+ "qua": "N2V17C3",
+ "ngay": "27082026",
+ "dkey": "27082026",
+ "phien": "20260827-110622-19e8",
+ "cam": "CAM_TREN",
+ "nhom": "moi",
+ "fold": "4",
+ "mo_hinh": "toan_bo",
+ "GT": 6,
+ "hoc_nho": "0",
+ "so_hoc_nhan": null,
+ "hoc_lep": [],
+ "dem": 6,
+ "goc_ranh": [
+  69.0,
+  135.0,
+  203.0,
+  245.0,
+  323.0,
+  355.0
+ ],
+ "vung_vo": {},
+ "khung": [
+  {
+   "goc": 0.3,
+   "vong": 1,
+   "la": 0,
+   "so_vung": 2
+  },
+  {
+   "goc": 87.5,
+   "vong": 1,
+   "la": 0,
+   "so_vung": 3
+  },
+  {
+   "goc": 179.9,
+   "vong": 1,
+   "la": 0,
+   "so_vung": 3
+  },
+  {
+   "goc": 267.6,
+   "vong": 1,
+   "la": 0,
+   "so_vung": 3
+  }
+ ],
+ "fft": 4,
+ "anh_vo": "anh/N2V17C3_27082026_CAM_TREN_vo.jpg",
+ "anh_khung": "anh/N2V17C3_27082026_CAM_TREN_khung.jpg",
+ "video": "video/N2V17C3_27082026_CAM_TREN.mp4",
+ "giay": 169.7
+}

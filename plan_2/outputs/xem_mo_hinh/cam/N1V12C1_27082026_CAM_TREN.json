@@ -1,0 +1,194 @@
+{
+ "ten": "N1V12C1_27082026_CAM_TREN",
+ "qua": "N1V12C1",
+ "ngay": "27082026",
+ "dkey": "27082026",
+ "phien": "20260827-114058-909c",
+ "cam": "CAM_TREN",
+ "nhom": "lep_gt",
+ "fold": "1",
+ "mo_hinh": "fold1",
+ "GT": 5,
+ "hoc_nho": "2",
+ "so_hoc_nhan": 6,
+ "hoc_lep": [
+  4
+ ],
+ "dem": 5,
+ "goc_ranh": [
+  77.0,
+  141.0,
+  193.0,
+  253.0,
+  341.0
+ ],
+ "vung_vo": {
+  "1": [
+   2,
+   0.839
+  ],
+  "2": [
+   3,
+   0.893
+  ],
+  "3": [
+   5,
+   0.925
+  ],
+  "4": [
+   6,
+   0.954
+  ],
+  "5": [
+   1,
+   0.932
+  ]
+ },
+ "khung": [
+  {
+   "goc": 0.5,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.897,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 6,
+     "iou": 0.767,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 120.3,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.759,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.79,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.49,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": true
+    }
+   ]
+  },
+  {
+   "goc": 240.3,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.551,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": true
+    },
+    {
+     "so": 5,
+     "iou": 0.544,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 6,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 175.4,
+   "vong": 2,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 2,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.644,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": true
+    },
+    {
+     "so": 5,
+     "iou": 0.833,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 6,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  }
+ ],
+ "fft": 4,
+ "anh_vo": "anh/N1V12C1_27082026_CAM_TREN_vo.jpg",
+ "anh_khung": "anh/N1V12C1_27082026_CAM_TREN_khung.jpg",
+ "video": "video/N1V12C1_27082026_CAM_TREN.mp4",
+ "giay": 70.8
+}

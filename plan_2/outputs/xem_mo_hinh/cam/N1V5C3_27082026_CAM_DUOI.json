@@ -1,0 +1,145 @@
+{
+ "ten": "N1V5C3_27082026_CAM_DUOI",
+ "qua": "N1V5C3",
+ "ngay": "27082026",
+ "dkey": "27082026",
+ "phien": "20260827-102510-e0d7",
+ "cam": "CAM_DUOI",
+ "nhom": "dung4",
+ "fold": "1",
+ "mo_hinh": "fold1",
+ "GT": 4,
+ "hoc_nho": "0",
+ "so_hoc_nhan": 4,
+ "hoc_lep": [],
+ "dem": 4,
+ "goc_ranh": [
+  13.0,
+  119.0,
+  193.0,
+  283.0
+ ],
+ "vung_vo": {
+  "1": [
+   1,
+   0.917
+  ],
+  "2": [
+   2,
+   0.921
+  ],
+  "3": [
+   3,
+   0.849
+  ],
+  "4": [
+   4,
+   0.823
+  ]
+ },
+ "khung": [
+  {
+   "goc": 2.0,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.639,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 121.6,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.905,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.809,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 181.7,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 1,
+     "iou": 0.0,
+     "vung": 0,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 2,
+     "iou": 0.863,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 3,
+     "iou": 0.868,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  },
+  {
+   "goc": 302.0,
+   "vong": 1,
+   "la": 0,
+   "hoc": [
+    {
+     "so": 3,
+     "iou": 0.885,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    },
+    {
+     "so": 4,
+     "iou": 0.922,
+     "vung": 1,
+     "tach": false,
+     "lep": false
+    }
+   ]
+  }
+ ],
+ "fft": null,
+ "anh_vo": "anh/N1V5C3_27082026_CAM_DUOI_vo.jpg",
+ "anh_khung": "anh/N1V5C3_27082026_CAM_DUOI_khung.jpg",
+ "video": "video/N1V5C3_27082026_CAM_DUOI.mp4",
+ "giay": 74.4
+}

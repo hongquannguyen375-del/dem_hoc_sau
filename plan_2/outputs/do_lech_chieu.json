@@ -1,0 +1,163 @@
+{
+ "tao_luc": "2026-11-18 15:59:16",
+ "k_chon": 1.0,
+ "lan_quet": [
+  "N1V10C3_27082026_CAM_TREN",
+  "N1V11C1_27082026_CAM_TREN",
+  "N1V11C2_27082026_CAM_TREN",
+  "N1V12C1_27082026_CAM_TREN",
+  "N1V13C1_28082026_CAM_TREN"
+ ],
+ "ghi_chu": "lech (px anh 960x720) con lai sau khi xoay anh khung A sang goc nhin khung B qua ban do vo; dd = huong quay, du = doc truc; co_dau = dd * dau(delta); |phi| < 45, resp >= 0.3",
+ "theo_k": {
+  "1.00": {
+   "0": {
+    "n": 3929,
+    "n_resp05": 3752,
+    "dd_co_dau": -0.11,
+    "dd_tuyet_doi": 0.54,
+    "du_tuyet_doi": 0.23
+   },
+   "10": {
+    "n": 2805,
+    "n_resp05": 937,
+    "dd_co_dau": -6.2,
+    "dd_tuyet_doi": 7.35,
+    "du_tuyet_doi": 3.43
+   },
+   "20": {
+    "n": 307,
+    "n_resp05": 16,
+    "dd_co_dau": -3.0,
+    "dd_tuyet_doi": 6.75,
+    "du_tuyet_doi": 5.19
+   },
+   "30": {
+    "n": 71,
+    "n_resp05": 0,
+    "dd_co_dau": -3.12,
+    "dd_tuyet_doi": 5.8,
+    "du_tuyet_doi": 4.78
+   },
+   "40": {
+    "n": 59,
+    "n_resp05": 0,
+    "dd_co_dau": -0.47,
+    "dd_tuyet_doi": 5.21,
+    "du_tuyet_doi": 6.96
+   }
+  },
+  "0.90": {
+   "0": {
+    "n": 3451,
+    "n_resp05": 3292,
+    "dd_co_dau": -0.17,
+    "dd_tuyet_doi": 0.48,
+    "du_tuyet_doi": 0.23
+   },
+   "10": {
+    "n": 3273,
+    "n_resp05": 1262,
+    "dd_co_dau": -3.06,
+    "dd_tuyet_doi": 6.6,
+    "du_tuyet_doi": 3.18
+   },
+   "20": {
+    "n": 447,
+    "n_resp05": 41,
+    "dd_co_dau": -3.2,
+    "dd_tuyet_doi": 6.77,
+    "du_tuyet_doi": 5.09
+   },
+   "30": {
+    "n": 98,
+    "n_resp05": 0,
+    "dd_co_dau": -5.08,
+    "dd_tuyet_doi": 7.58,
+    "du_tuyet_doi": 6.82
+   },
+   "40": {
+    "n": 57,
+    "n_resp05": 0,
+    "dd_co_dau": -0.69,
+    "dd_tuyet_doi": 6.29,
+    "du_tuyet_doi": 5.98
+   }
+  },
+  "0.85": {
+   "0": {
+    "n": 3216,
+    "n_resp05": 3069,
+    "dd_co_dau": -0.21,
+    "dd_tuyet_doi": 0.46,
+    "du_tuyet_doi": 0.22
+   },
+   "10": {
+    "n": 3386,
+    "n_resp05": 1322,
+    "dd_co_dau": -1.34,
+    "dd_tuyet_doi": 6.64,
+    "du_tuyet_doi": 2.95
+   },
+   "20": {
+    "n": 457,
+    "n_resp05": 48,
+    "dd_co_dau": -3.59,
+    "dd_tuyet_doi": 7.4,
+    "du_tuyet_doi": 4.86
+   },
+   "30": {
+    "n": 118,
+    "n_resp05": 1,
+    "dd_co_dau": -2.59,
+    "dd_tuyet_doi": 5.2,
+    "du_tuyet_doi": 6.23
+   },
+   "40": {
+    "n": 70,
+    "n_resp05": 0,
+    "dd_co_dau": -2.34,
+    "dd_tuyet_doi": 6.12,
+    "du_tuyet_doi": 4.59
+   }
+  },
+  "0.80": {
+   "0": {
+    "n": 2956,
+    "n_resp05": 2817,
+    "dd_co_dau": -0.24,
+    "dd_tuyet_doi": 0.45,
+    "du_tuyet_doi": 0.21
+   },
+   "10": {
+    "n": 3374,
+    "n_resp05": 1329,
+    "dd_co_dau": 0.22,
+    "dd_tuyet_doi": 6.77,
+    "du_tuyet_doi": 2.75
+   },
+   "20": {
+    "n": 502,
+    "n_resp05": 62,
+    "dd_co_dau": -2.11,
+    "dd_tuyet_doi": 6.34,
+    "du_tuyet_doi": 4.46
+   },
+   "30": {
+    "n": 108,
+    "n_resp05": 1,
+    "dd_co_dau": -3.55,
+    "dd_tuyet_doi": 8.07,
+    "du_tuyet_doi": 6.02
+   },
+   "40": {
+    "n": 56,
+    "n_resp05": 0,
+    "dd_co_dau": -0.47,
+    "dd_tuyet_doi": 6.12,
+    "du_tuyet_doi": 6.21
+   }
+  }
+ },
+ "ghi_chu_ket_luan": "2026-11-18: van gai goi y k ~0.85 nhung moc that tren vo (do_moc.py, 257 vet / 6 qua; 3 chu so muc N1V10C3) cho k = 1 dung hon -> giu K_VO = 1.0. Sai so that cua phep chieu: xem outputs/do_moc_tong.csv"
+}
