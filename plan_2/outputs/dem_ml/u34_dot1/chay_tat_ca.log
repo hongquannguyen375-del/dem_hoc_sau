@@ -1,0 +1,826 @@
+151 camera -> D:\dem_hoc_sau\plan_2\outputs\dem_ml\u34_dot1
+[45/151] N1V2C2_MOC_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V2C2_MOC_27082026_CAM_TREN: da nap 164 frame (10s)
+    4/164 frame (1s)
+    44/164 frame (14s)
+    84/164 frame (26s)
+    124/164 frame (38s)
+    164/164 frame (50s)
+    xong 63s
+[46/151] N1V2C2_MOC_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V2C2_MOC_27082026_CAM_DUOI: da nap 164 frame (10s)
+    4/164 frame (1s)
+    44/164 frame (14s)
+    84/164 frame (26s)
+    124/164 frame (39s)
+    164/164 frame (51s)
+    xong 64s
+[53/151] N2V12C3_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V12C3_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 69s
+[54/151] N2V12C3_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V12C3_27082026_CAM_DUOI: da nap 180 frame (10s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (38s)
+    164/180 frame (50s)
+    xong 68s
+[59/151] N2V1C2_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V1C2_27082026_CAM_TREN: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (38s)
+    164/180 frame (51s)
+    xong 71s
+[60/151] N2V1C2_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V1C2_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (38s)
+    164/180 frame (50s)
+    xong 69s
+[61/151] N2V1C3_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V1C3_27082026_CAM_TREN: da nap 180 frame (10s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 69s
+[62/151] N2V1C3_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V1C3_27082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 69s
+[63/151] N2V5C1-MOC_27082026_CAM_TREN (mo hinh fold0)
+  N2V5C1-MOC_27082026_CAM_TREN: da nap 180 frame (10s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 69s
+[64/151] N2V5C1-MOC_27082026_CAM_DUOI (mo hinh fold0)
+  N2V5C1-MOC_27082026_CAM_DUOI: da nap 180 frame (10s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 69s
+[65/151] N2V5C3_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V5C3_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 71s
+[66/151] N2V5C3_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V5C3_27082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 70s
+[67/151] N1V2C3-MOC_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V2C3-MOC_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 69s
+[68/151] N1V2C3-MOC_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V2C3-MOC_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 72s
+[69/151] N2V14C1_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V14C1_27082026_CAM_TREN: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 72s
+[70/151] N2V14C1_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V14C1_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 72s
+[71/151] N2V12C2_27082026_CAM_TREN (mo hinh fold2)
+  N2V12C2_27082026_CAM_TREN: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 72s
+[72/151] N2V12C2_27082026_CAM_DUOI (mo hinh fold2)
+  N2V12C2_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 72s
+[73/151] N1V9C3_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V9C3_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 71s
+[74/151] N1V9C3_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V9C3_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (15s)
+    84/180 frame (28s)
+    124/180 frame (42s)
+    164/180 frame (55s)
+    xong 74s
+[75/151] N1V12C2_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V12C2_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 71s
+[76/151] N1V12C2_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V12C2_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (41s)
+    164/180 frame (54s)
+    xong 73s
+[77/151] N2V8C1_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V8C1_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 72s
+[78/151] N2V8C1_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V8C1_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 73s
+[79/151] N2V10C3_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V10C3_27082026_CAM_TREN: da nap 180 frame (10s)
+    4/180 frame (1s)
+    44/180 frame (15s)
+    84/180 frame (28s)
+    124/180 frame (41s)
+    164/180 frame (54s)
+    xong 71s
+[80/151] N2V10C3_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V10C3_27082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 70s
+[81/151] N1V7C1_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V7C1_27082026_CAM_TREN: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (15s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 73s
+[82/151] N1V7C1_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V7C1_27082026_CAM_DUOI: da nap 180 frame (13s)
+    4/180 frame (1s)
+    44/180 frame (15s)
+    84/180 frame (27s)
+    124/180 frame (41s)
+    164/180 frame (54s)
+    xong 74s
+[83/151] N1V5C1_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V5C1_27082026_CAM_TREN: da nap 180 frame (10s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 69s
+[84/151] N1V5C1_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V5C1_27082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 69s
+[85/151] N2V1C1_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V1C1_27082026_CAM_TREN: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 72s
+[86/151] N2V1C1_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V1C1_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (15s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 71s
+[87/151] N1V7C3_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V7C3_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 72s
+[88/151] N1V7C3_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V7C3_27082026_CAM_DUOI: da nap 180 frame (13s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 73s
+[91/151] N2V2C2_MOC_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V2C2_MOC_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (15s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 71s
+[92/151] N2V2C2_MOC_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V2C2_MOC_27082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 73s
+[95/151] N2V12C1_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V12C1_27082026_CAM_TREN: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 71s
+[96/151] N2V12C1_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V12C1_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 72s
+[97/151] N1V13C3_28082026_CAM_TREN (mo hinh toan_bo)
+  N1V13C3_28082026_CAM_TREN: da nap 180 frame (13s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 73s
+[98/151] N1V13C3_28082026_CAM_DUOI (mo hinh toan_bo)
+  N1V13C3_28082026_CAM_DUOI: da nap 180 frame (14s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 72s
+[99/151] N2V4C2_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V4C2_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 70s
+[100/151] N2V4C2_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V4C2_27082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 71s
+[101/151] N2V7C3_28082026_CAM_TREN (mo hinh fold2)
+  N2V7C3_28082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 71s
+[102/151] N2V7C3_28082026_CAM_DUOI (mo hinh fold2)
+  N2V7C3_28082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 73s
+[103/151] N1V12C2_28082026_CAM_TREN (mo hinh toan_bo)
+  N1V12C2_28082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 72s
+[104/151] N1V12C2_28082026_CAM_DUOI (mo hinh toan_bo)
+  N1V12C2_28082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 71s
+[105/151] N1V6C1_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V6C1_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 72s
+[106/151] N1V6C1_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V6C1_27082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (2s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 71s
+[107/151] N2V9C3_28082026_CAM_TREN (mo hinh toan_bo)
+  N2V9C3_28082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 71s
+[108/151] N2V9C3_28082026_CAM_DUOI (mo hinh toan_bo)
+  N2V9C3_28082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (2s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 72s
+[109/151] N2V5C2_28082026_CAM_TREN (mo hinh toan_bo)
+  N2V5C2_28082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 70s
+[110/151] N2V5C2_28082026_CAM_DUOI (mo hinh toan_bo)
+  N2V5C2_28082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (15s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 71s
+[111/151] N2V13C2_28082026_CAM_TREN (mo hinh toan_bo)
+  N2V13C2_28082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (15s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 72s
+[112/151] N2V13C2_28082026_CAM_DUOI (mo hinh toan_bo)
+  N2V13C2_28082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 70s
+[113/151] N1V13C2_28082026_CAM_TREN (mo hinh toan_bo)
+  N1V13C2_28082026_CAM_TREN: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 72s
+[114/151] N1V13C2_28082026_CAM_DUOI (mo hinh toan_bo)
+  N1V13C2_28082026_CAM_DUOI: da nap 180 frame (13s)
+    4/180 frame (1s)
+    44/180 frame (15s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 73s
+[115/151] N2V14C3_27082026_CAM_TREN (mo hinh fold1)
+  N2V14C3_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 71s
+[116/151] N2V14C3_27082026_CAM_DUOI (mo hinh fold1)
+  N2V14C3_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 71s
+[117/151] N1V4C2_28082026_CAM_TREN (mo hinh toan_bo)
+  N1V4C2_28082026_CAM_TREN: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 72s
+[118/151] N1V4C2_28082026_CAM_DUOI (mo hinh toan_bo)
+  N1V4C2_28082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 71s
+[119/151] N2V13C3_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V13C3_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 70s
+[120/151] N2V13C3_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V13C3_27082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 70s
+[121/151] N1V13C3_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V13C3_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 70s
+[122/151] N1V13C3_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V13C3_27082026_CAM_DUOI: da nap 180 frame (13s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 72s
+[125/151] N2V17C2_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V17C2_27082026_CAM_TREN: da nap 179 frame (11s)
+    4/179 frame (1s)
+    44/179 frame (14s)
+    84/179 frame (27s)
+    124/179 frame (39s)
+    164/179 frame (52s)
+    xong 69s
+[126/151] N2V17C2_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V17C2_27082026_CAM_DUOI: da nap 179 frame (11s)
+    4/179 frame (1s)
+    44/179 frame (15s)
+    84/179 frame (27s)
+    124/179 frame (40s)
+    164/179 frame (52s)
+    xong 70s
+[127/151] N2V6C2_MOC_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V6C2_MOC_27082026_CAM_TREN: da nap 180 frame (10s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 70s
+[128/151] N2V6C2_MOC_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V6C2_MOC_27082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 71s
+[129/151] N2V7C3-MOC_27082026_CAM_TREN (mo hinh fold2)
+  N2V7C3-MOC_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 71s
+[130/151] N2V7C3-MOC_27082026_CAM_DUOI (mo hinh fold2)
+  N2V7C3-MOC_27082026_CAM_DUOI: da nap 180 frame (13s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (26s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 73s
+[131/151] N1V6C3_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V6C3_27082026_CAM_TREN: da nap 180 frame (10s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 70s
+[132/151] N1V6C3_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V6C3_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (53s)
+    xong 71s
+[133/151] N2V2C1_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V2C1_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (51s)
+    xong 70s
+[134/151] N2V2C1_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V2C1_27082026_CAM_DUOI: da nap 180 frame (12s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 71s
+[137/151] N2V17C1_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V17C1_27082026_CAM_TREN: da nap 180 frame (11s)
+    4/180 frame (2s)
+    44/180 frame (15s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 70s
+[138/151] N2V2C3_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V2C3_27082026_CAM_TREN: da nap 179 frame (10s)
+    4/179 frame (1s)
+    44/179 frame (14s)
+    84/179 frame (27s)
+    124/179 frame (39s)
+    164/179 frame (51s)
+    xong 69s
+[139/151] N2V2C3_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V2C3_27082026_CAM_DUOI: da nap 179 frame (12s)
+    4/179 frame (1s)
+    44/179 frame (14s)
+    84/179 frame (26s)
+    124/179 frame (39s)
+    164/179 frame (51s)
+    xong 69s
+[140/151] N2V3C3_MOC_27082026_CAM_TREN (mo hinh toan_bo)
+  N2V3C3_MOC_27082026_CAM_TREN: da nap 180 frame (10s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (40s)
+    164/180 frame (52s)
+    xong 69s
+[141/151] N2V3C3_MOC_27082026_CAM_DUOI (mo hinh toan_bo)
+  N2V3C3_MOC_27082026_CAM_DUOI: da nap 180 frame (11s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 71s
+[146/151] N1V10C2_27082026_CAM_TREN (mo hinh toan_bo)
+  N1V10C2_27082026_CAM_TREN: da nap 180 frame (10s)
+    4/180 frame (2s)
+    44/180 frame (15s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 69s
+[147/151] N1V10C2_27082026_CAM_DUOI (mo hinh toan_bo)
+  N1V10C2_27082026_CAM_DUOI: da nap 178 frame (11s)
+    4/178 frame (1s)
+    44/178 frame (14s)
+    84/178 frame (27s)
+    124/178 frame (39s)
+    164/178 frame (52s)
+    xong 69s
+[148/151] N1V4C1_28082026_CAM_TREN (mo hinh fold4)
+  N1V4C1_28082026_CAM_TREN: da nap 180 frame (10s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (52s)
+    xong 70s
+[149/151] N1V4C1_28082026_CAM_DUOI (mo hinh fold4)
+  N1V4C1_28082026_CAM_DUOI: da nap 180 frame (15s)
+    4/180 frame (1s)
+    44/180 frame (14s)
+    84/180 frame (27s)
+    124/180 frame (39s)
+    164/180 frame (53s)
+    xong 77s
+
+camera                              GT nhan  dem  ranh P/R
+N1V10C3_27082026_CAM_TREN            5    5    5  0.602/0.455
+N1V10C3_27082026_CAM_DUOI            5    5    5  0.728/0.486
+N1V11C1_27082026_CAM_TREN            5    5    5  0.954/0.674
+N1V11C1_27082026_CAM_DUOI            5    5    5  0.921/0.696
+N1V11C2_27082026_CAM_TREN            5    5    5  0.798/0.473
+N1V11C2_27082026_CAM_DUOI            5    5    5  0.699/0.533
+N1V12C1_27082026_CAM_TREN            5    6    5  0.823/0.828
+N1V12C1_27082026_CAM_DUOI            5    6    5  0.732/0.656
+N1V13C1_28082026_CAM_TREN            3    3    4  0.169/0.217
+N1V13C1_28082026_CAM_DUOI            3    3    4  0.122/0.329
+N1V14C1_27082026_CAM_TREN            5    5    5  0.87/0.68
+N1V14C1_27082026_CAM_DUOI            5    5    5  0.694/0.556
+N1V14C2_27082026_CAM_TREN            5    5    5  0.699/0.686
+N1V14C2_27082026_CAM_DUOI            5    5    5  0.87/0.915
+N1V3C3_27082026_CAM_TREN             4    4    4  0.879/0.776
+N1V3C3_27082026_CAM_DUOI             4    4    4  0.772/0.644
+N1V4C1-MOC_27082026_CAM_TREN         5    6    6  0.762/0.543
+N1V4C1-MOC_27082026_CAM_DUOI         5    6    6  0.831/0.651
+N1V8C3_27082026_CAM_TREN             5    5    5  0.829/0.701
+N1V8C3_27082026_CAM_DUOI             5    5    5  0.853/0.728
+N2V13C1_MOC_27082026_CAM_TREN        4    4    4  0.851/0.702
+N2V13C1_MOC_27082026_CAM_DUOI        4    4    4  0.909/0.708
+N2V5C1_28082026_CAM_TREN             4    4    4  0.676/0.375
+N2V5C1_28082026_CAM_DUOI             4    4    4  0.721/0.669
+N2V7C3_28082026-1_CAM_TREN           4    5    5  0.943/0.709
+N2V7C3_28082026-1_CAM_DUOI           4    5    5  0.988/0.903
+N2V7C2_27082026_CAM_TREN             5    5    5  0.935/0.95
+N2V7C2_27082026_CAM_DUOI             5    5    5  0.977/0.86
+N1V11C3_27082026_CAM_TREN            4    5    4  0.875/0.678
+N1V11C3_27082026_CAM_DUOI            4    5    4  0.819/0.618
+N1V5C3_27082026_CAM_TREN             4    4    4  0.917/0.577
+N1V5C3_27082026_CAM_DUOI             4    4    4  1.0/0.782
+N2V12C2_28082026_CAM_TREN            5    5    5  0.989/0.929
+N2V12C2_28082026_CAM_DUOI            5    5    5  0.904/0.901
+N1V7C2_27082026_CAM_TREN             5    5    5  1.0/0.778
+N1V7C2_27082026_CAM_DUOI             5    5    5  0.964/0.715
+N2V14C2_27082026_CAM_TREN            4    4    4  0.983/0.706
+N2V14C2_27082026_CAM_DUOI            4    4    4  0.651/0.684
+N2V14C3_28082026_CAM_TREN            4    4    4  0.832/0.777
+N2V14C3_28082026_CAM_DUOI            4    4    4  0.822/0.739
+N1V10C3_28082026_CAM_TREN            5    5    4  0.58/0.523
+N1V10C3_28082026_CAM_DUOI            5    5    4  0.646/0.404
+N1V14C1_28082026_CAM_TREN            5    6    4  0.801/0.532
+N1V14C1_28082026_CAM_DUOI            5    5    5  0.759/0.619
+N1V2C2_MOC_27082026_CAM_TREN         4    -    4  None/None
+N1V2C2_MOC_27082026_CAM_DUOI         4    -    6  None/None
+N1V5C2_27082026_CAM_TREN             5    -    5  None/None
+N1V5C2_27082026_CAM_DUOI             5    -    5  None/None
+N1V6C2_MOC_27082026_CAM_TREN         5    -    6  None/None
+N1V6C2_MOC_27082026_CAM_DUOI         5    -    5  None/None
+N1V8C1_27082026_CAM_TREN             5    -    5  None/None
+N1V8C1_27082026_CAM_DUOI             5    -    4  None/None
+N2V12C3_27082026_CAM_TREN            5    -    5  None/None
+N2V12C3_27082026_CAM_DUOI            5    -    5  None/None
+N2V13C2_27082026_CAM_TREN            4    -    4  None/None
+N2V13C2_27082026_CAM_DUOI            4    -    4  None/None
+N2V17C3_27082026_CAM_TREN            6    -    6  None/None
+N2V17C3_27082026_CAM_DUOI            6    -    6  None/None
+N2V1C2_27082026_CAM_TREN             5    -    5  None/None
+N2V1C2_27082026_CAM_DUOI             5    -    5  None/None
+N2V1C3_27082026_CAM_TREN             5    -    5  None/None
+N2V1C3_27082026_CAM_DUOI             5    -    5  None/None
+N2V5C1-MOC_27082026_CAM_TREN         4    -    4  None/None
+N2V5C1-MOC_27082026_CAM_DUOI         4    -    5  None/None
+N2V5C3_27082026_CAM_TREN             5    -    5  None/None
+N2V5C3_27082026_CAM_DUOI             5    -    4  None/None
+N1V2C3-MOC_27082026_CAM_TREN         5    -    5  None/None
+N1V2C3-MOC_27082026_CAM_DUOI         5    -    5  None/None
+N2V14C1_27082026_CAM_TREN            5    -    5  None/None
+N2V14C1_27082026_CAM_DUOI            5    -    5  None/None
+N2V12C2_27082026_CAM_TREN            5    -    5  None/None
+N2V12C2_27082026_CAM_DUOI            5    -    5  None/None
+N1V9C3_27082026_CAM_TREN             5    -    5  None/None
+N1V9C3_27082026_CAM_DUOI             5    -    5  None/None
+N1V12C2_27082026_CAM_TREN            5    -    5  None/None
+N1V12C2_27082026_CAM_DUOI            5    -    5  None/None
+N2V8C1_27082026_CAM_TREN             4    -    4  None/None
+N2V8C1_27082026_CAM_DUOI             4    -    4  None/None
+N2V10C3_27082026_CAM_TREN            5    -    5  None/None
+N2V10C3_27082026_CAM_DUOI            5    -    5  None/None
+N1V7C1_27082026_CAM_TREN             4    -    4  None/None
+N1V7C1_27082026_CAM_DUOI             4    -    5  None/None
+N1V5C1_27082026_CAM_TREN             5    -    5  None/None
+N1V5C1_27082026_CAM_DUOI             5    -    5  None/None
+N2V1C1_27082026_CAM_TREN             4    -    5  None/None
+N2V1C1_27082026_CAM_DUOI             4    -    4  None/None
+N1V7C3_27082026_CAM_TREN             4    -    4  None/None
+N1V7C3_27082026_CAM_DUOI             4    -    4  None/None
+N2V4C3_27082026_CAM_TREN             5    -    5  None/None
+N2V4C3_27082026_CAM_DUOI             5    -    4  None/None
+N2V2C2_MOC_27082026_CAM_TREN         5    -    5  None/None
+N2V2C2_MOC_27082026_CAM_DUOI         5    -    5  None/None
+N2V9C1_27082026_CAM_TREN             5    -    5  None/None
+N2V9C1_27082026_CAM_DUOI             5    -    5  None/None
+N2V12C1_27082026_CAM_TREN            5    -    5  None/None
+N2V12C1_27082026_CAM_DUOI            5    -    5  None/None
+N1V13C3_28082026_CAM_TREN            5    -    5  None/None
+N1V13C3_28082026_CAM_DUOI            5    -    5  None/None
+N2V4C2_27082026_CAM_TREN             5    -    5  None/None
+N2V4C2_27082026_CAM_DUOI             5    -    5  None/None
+N2V7C3_28082026_CAM_TREN             4    -    5  None/None
+N2V7C3_28082026_CAM_DUOI             4    -    5  None/None
+N1V12C2_28082026_CAM_TREN            5    -    5  None/None
+N1V12C2_28082026_CAM_DUOI            5    -    5  None/None
+N1V6C1_27082026_CAM_TREN             5    -    5  None/None
+N1V6C1_27082026_CAM_DUOI             5    -    5  None/None
+N2V9C3_28082026_CAM_TREN             5    -    5  None/None
+N2V9C3_28082026_CAM_DUOI             5    -    5  None/None
+N2V5C2_28082026_CAM_TREN             5    -    5  None/None
+N2V5C2_28082026_CAM_DUOI             5    -    5  None/None
+N2V13C2_28082026_CAM_TREN            4    -    4  None/None
+N2V13C2_28082026_CAM_DUOI            4    -    4  None/None
+N1V13C2_28082026_CAM_TREN            5    -    5  None/None
+N1V13C2_28082026_CAM_DUOI            5    -    5  None/None
+N2V14C3_27082026_CAM_TREN            4    -    4  None/None
+N2V14C3_27082026_CAM_DUOI            4    -    4  None/None
+N1V4C2_28082026_CAM_TREN             4    -    5  None/None
+N1V4C2_28082026_CAM_DUOI             4    -    5  None/None
+N2V13C3_27082026_CAM_TREN            5    -    4  None/None
+N2V13C3_27082026_CAM_DUOI            5    -    5  None/None
+N1V13C3_27082026_CAM_TREN            5    -    5  None/None
+N1V13C3_27082026_CAM_DUOI            5    -    5  None/None
+N1V8C2_27082026_CAM_TREN             5    -    5  None/None
+N1V8C2_27082026_CAM_DUOI             5    -    5  None/None
+N2V17C2_27082026_CAM_TREN            4    -    5  None/None
+N2V17C2_27082026_CAM_DUOI            4    -    4  None/None
+N2V6C2_MOC_27082026_CAM_TREN         5    -    5  None/None
+N2V6C2_MOC_27082026_CAM_DUOI         5    -    4  None/None
+N2V7C3-MOC_27082026_CAM_TREN         4    -    5  None/None
+N2V7C3-MOC_27082026_CAM_DUOI         4    -    4  None/None
+N1V6C3_27082026_CAM_TREN             5    -    5  None/None
+N1V6C3_27082026_CAM_DUOI             5    -    5  None/None
+N2V2C1_27082026_CAM_TREN             5    -    5  None/None
+N2V2C1_27082026_CAM_DUOI             5    -    5  None/None
+N1V3C1_28082026_CAM_TREN             4    -    4  None/None
+N1V3C1_28082026_CAM_DUOI             4    -    4  None/None
+N2V17C1_27082026_CAM_TREN            4    -    4  None/None
+N2V2C3_27082026_CAM_TREN             5    -    5  None/None
+N2V2C3_27082026_CAM_DUOI             5    -    5  None/None
+N2V3C3_MOC_27082026_CAM_TREN         5    -    4  None/None
+N2V3C3_MOC_27082026_CAM_DUOI         5    -    6  None/None
+N2V6C3_27082026_CAM_TREN             5    -    5  None/None
+N2V6C3_27082026_CAM_DUOI             5    -    5  None/None
+N2V10C2_27082026_CAM_TREN            4    -    4  None/None
+N2V10C2_27082026_CAM_DUOI            4    -    4  None/None
+N1V10C2_27082026_CAM_TREN            4    -    4  None/None
+N1V10C2_27082026_CAM_DUOI            4    -    4  None/None
+N1V4C1_28082026_CAM_TREN             5    -    6  None/None
+N1V4C1_28082026_CAM_DUOI             5    -    6  None/None
+N1V4C2_BONUS_28082026_CAM_TREN       2    -    2  None/None
+N1V4C2_BONUS_28082026_CAM_DUOI       2    -    1  None/None
+
+luat mac dinh {'do_noi': 0.05, 'khoang_cach': 26.0, 'cach': 'tb'}: dung so hoc nhin thay 80%, dung GT 80% (44 camera)
+5 luat tot nhat (so voi so hoc nhin thay):
+  {'cach': 'tb', 'do_noi': 0.05, 'khoang_cach': 26.0, 'n': 44, 'dung_nhan': 35, 'dung_gt': 35, 'sai_tb': 0.227}
+  {'cach': 'tb', 'do_noi': 0.05, 'khoang_cach': 14.0, 'n': 44, 'dung_nhan': 34, 'dung_gt': 35, 'sai_tb': 0.25}
+  {'cach': 'tb', 'do_noi': 0.05, 'khoang_cach': 20.0, 'n': 44, 'dung_nhan': 34, 'dung_gt': 35, 'sai_tb': 0.25}
+  {'cach': 'hang', 'do_noi': 0.05, 'khoang_cach': 20.0, 'n': 44, 'dung_nhan': 34, 'dung_gt': 35, 'sai_tb': 0.273}
+  {'cach': 'hang', 'do_noi': 0.05, 'khoang_cach': 14.0, 'n': 44, 'dung_nhan': 33, 'dung_gt': 34, 'sai_tb': 0.295}

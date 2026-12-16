@@ -264,6 +264,37 @@ Thiết lập: 20 quả đợt 1, 40 camera. Mỗi quả được đếm bằng 
 - **Giới hạn:** 20 quả là ít. Chênh 1–3 camera giữa các luật vẫn nằm trong mức ngẫu nhiên. Con số cuối chỉ có sau khi chạy tập kiểm tra một lần.
 - **Phân tích lại:** `dem_ml/u34_dot1/dem.csv` và `luat.csv`; ảnh `ban_do/*.png` (trên: xác suất ranh trên vỏ kèm vạch đỉnh đếm được; dưới: bản đồ vỏ nhãn).
 
+### Chạy thử trên toàn bộ hàng đợi (12/12/2026, `--tat-ca`, `danh_gia_tat_ca.py`)
+Phạm vi: 151 camera / 76 lần quét của hàng đợi (trừ quả loại). Tập kiểm tra cuối không chạy.
+
+Cách chạy:
+- `python dem_hoc_ml.py --mo-hinh outputs/mo_hinh/u34_dot1 --tat-ca [--het-gio 400]`.
+- Chọn mô hình: quả chưa train dùng `toan_bo`; lần quét khác của quả đã train dùng fold chưa thấy quả đó.
+- Kết quả ghi vào `dem_ml/u34_dot1/dem_tat_ca.csv`; `dem.csv` của đợt 1 giữ nguyên.
+- `python danh_gia_tat_ca.py` in bảng tổng hợp và ghi `danh_gia_tat_ca.csv` (mỗi lần quét 1 dòng).
+- Ảnh các lần quét đếm sai: `dem_ml/u34_dot1/anh_sai/trang_*.jpg` (4 khung và bản đồ rãnh của 2 camera).
+
+| Nhóm | Camera đúng GT | Luôn 5 | FFT plan_1 (mô hình trên cùng camera) |
+|---|---|---|---|
+| Đợt 1 (đã tô, ngoài fold) | 34/40 (85%) | 55% | 13/34 (30/34) |
+| Quét lại quả đã train | 7/16 (44%) | 50% | 7/12 (7/12) |
+| Quả chưa train (`toan_bo`) | 80/95 (84%) | 69% | 50/79 (70/79) |
+| **Tất cả** | **121/151 (80%)** | 64% | 70/125 (107/125) |
+
+- **2 camera cho cùng số:** 60/75 lần quét; 53/60 (88%) đúng GT, riêng quả chưa train 34/35.
+- **2 camera lệch nhau:** 15 lần quét; 14 có 1 camera đúng. Chọn số lớn hơn chỉ đúng 7, nên coi đây là "cần xem lại".
+- **Treo móc (MOC):** 11/20 camera; không MOC: 110/131.
+- **Quét nhiều lần:** 6/10 quả quét ≥ 2 lần cho cùng số ở mọi camera.
+- **22 lần quét có camera sai**, xem ảnh và chia nhóm:
+  - **Hộc lép, đếm số hộc nhìn thấy (6):** N1V4C1 (2 lần quét), N2V7C3 (3 lần quét). N1V4C2 28/08 nghi lép: 2 camera đều ra 5, GT 4.
+  - **Quả đặc biệt (8):**
+    - N2V3C3_MOC vỡ dọc rãnh; N2V4C3 nứt; N1V4C2_BONUS 2 hộc, méo.
+    - N1V13C1 3 hộc, có mảng lạ; N1V10C3 28/08, N1V14C1 28/08 méo nhiều thùy.
+    - N2V5C3 lõm sâu, 3 hộc nhỏ; N2V5C1-MOC méo, treo lệch.
+  - **Treo hoặc quay lỗi (2):** N1V2C2_MOC chỉ quay 651°; N1V6C2_MOC dư rãnh cạnh dây treo.
+  - **Quả bình thường, chỉ 1 camera sai (6):** N1V8C1, N2V1C1, N1V7C1, N2V13C3, N2V17C2, N2V6C2_MOC.
+  - Cách chia nhóm này chỉ soi trên các quả sai, nên chưa ra được tỷ lệ đúng trên "quả bình thường".
+
 ### Xem mô hình tô hộc (`xem_mo_hinh.py`)
 Trang `outputs/xem_mo_hinh/index.html` (mở thẳng bằng trình duyệt). Gồm 9 quả đợt 1 (đúng, sai, lép) và 4 quả chưa tô (đợt 2–3). Mỗi quả có:
 - ảnh khung: nhãn của bạn | hộc mô hình tô, kèm rãnh đỏ;

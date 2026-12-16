@@ -18,11 +18,16 @@ So sanh: so hoc NHIN THAY da khoanh (nhan web, gom ca hoc lep) va GT (chi hoc co
   python dem_hoc_ml.py --mo-hinh ... --qua N1V10C3 [--cam CAM_TREN] [--vong 1]
   python dem_hoc_ml.py --mo-hinh ... --tong-hop                     # chi dem lai tu ban do da luu (doi luat)
   python dem_hoc_ml.py --mo-hinh ... --chieu-lai --phi 15 [--vong 1] # chieu lai tu xac suat tung frame da luu (khung/)
+  python dem_hoc_ml.py --mo-hinh ... --tat-ca [--het-gio 400]        # moi camera trong hang doi (tru loai, tap kiem tra)
+      qua chua dung de train -> toan_bo; lan quet khac cua qua da train -> fold chua thay qua do. Ghi dem_tat_ca.csv
+      (khong de dem.csv). --het-gio: khong bat dau camera moi sau N giay (chay tung dot ngan, chay lai la tiep).
 Ket qua: outputs/dem_ml/<ten mo hinh>/ ban_do/<ten>.npz + .png, dem.csv, luat.csv
 """
 import argparse
 import glob
 import os
+import re
+import shutil
 import sys
 import time
 
@@ -256,7 +261,9 @@ def ds_camera(a):
     tap = {(r["qua"], r["dkey"]): r for r in c._doc_csv(c.CHIA_TAP)}
     rows = c._doc_csv(os.path.join(c.OUT, "danh_sach_gan.csv"))
     out = []
-    if a.qua:
+    if a.tat_ca:
+        out = [dict(r, tap=tap.get((r["qua"], r["dkey"]), {}).get("tap", "")) for r in rows if r["da_gan"] != "loai"]
+    elif a.qua:
         for r in tap.values():
             if r["qua"] in a.qua and (not a.ngay or r["ngay"] == a.ngay):
                 for cam in c.CAMS:
@@ -269,6 +276,11 @@ def ds_camera(a):
     if kt and not a.tap_kiem_tra:
         raise SystemExit(f"{len(kt)} camera thuoc TAP KIEM TRA CUOI -> chi chay 1 lan cuoi voi --tap-kiem-tra")
     return out
+
+
+def qua_goc(qua):
+    """Ten qua khong ke cach treo: N2V5C1-MOC / N2V6C2_MOC -> N2V5C1 / N2V6C2 (cung 1 qua, khac lan quet)."""
+    return re.sub(r"[-_](MOC|BONUS)$", "", qua)
 
 
 def nhan_cua(name, s, cam, hh):
@@ -318,7 +330,10 @@ def main():
     ap.add_argument("--tong-hop", action="store_true", help="khong chay mo hinh, dem lai tu ban do da luu")
     ap.add_argument("--lam-lai", action="store_true", help="tinh lai ca ban do da co")
     ap.add_argument("--tap-kiem-tra", action="store_true", help="cho phep tap kiem tra cuoi (CHI 1 lan cuoi)")
+    ap.add_argument("--tat-ca", action="store_true", help="moi camera trong hang doi (tru loai); ghi dem_tat_ca.csv")
+    ap.add_argument("--het-gio", type=float, help="giay: sau moc nay khong chay mo hinh cho camera moi nua")
     a = ap.parse_args()
+    T0 = time.time()
     mh_dir = os.path.abspath(a.mo_hinh)
     goc_out = os.path.join(DEM_ML, os.path.basename(mh_dir.rstrip("\\/")))
     out = goc_out + ("" if a.phi == PHI and not a.vong else f"_phi{a.phi:g}" + (f"_v{a.vong}" if a.vong else ""))
@@ -328,13 +343,21 @@ def main():
     mh = None if a.tong_hop or a.chieu_lai else MoHinh(mh_dir)
     ds = ds_camera(a)
     print(f"{len(ds)} camera -> {out}")
-    rows, chi_tiet = [], []
+    # qua da dung de train (nhan xong): lan quet khac cua chung phai dung fold chua thay qua; qua khac dung toan_bo
+    p_xuat = os.path.join(c.OUT, "du_lieu", "nhan.json")     # danh sach lan quet da xuat de train
+    da_hoc = {qua_goc(x["qua"]) for x in c.doc_json(p_xuat)["lan_quet"]} if os.path.exists(p_xuat) else \
+        {qua_goc(r["qua"]) for r in c._doc_csv(os.path.join(c.OUT, "danh_sach_gan.csv")) if r["da_gan"].startswith("xong")}
+    xm_dir = os.path.join(c.OUT, "xem_mo_hinh", "khung")
+    rows, chi_tiet, con = [], [], 0
     for i, r in enumerate(ds):
         s = dict(sid=r["qua"], ngay=r["ngay"], phien=r["phien"], dkey=r["dkey"], gt=int(r["GT"]))
         name = c.ten(s, r["cam"])
         p_npz = os.path.join(bd, name + ".npz")
         p_kh = os.path.join(kd, name + ".npz")
         ten_mh = mh.ten_cho(r.get("fold")) if mh else None
+        if mh and a.tat_ca and qua_goc(r["qua"]) not in da_hoc:
+            ten_mh = "toan_bo"
+        p_xm = os.path.join(xm_dir, name + ".npz")      # xem_mo_hinh.py da chay toan_bo 180 khung cho camera nay
         if a.chieu_lai and (a.lam_lai or not os.path.exists(p_npz)):
             if not os.path.exists(p_kh):
                 continue
@@ -350,6 +373,16 @@ def main():
             z = np.load(p_npz)
             R, ten_mh = z["R"], str(z["mo_hinh"])
             hh = c.HinhHoc(name)
+        elif not a.lam_lai and not a.vong and ten_mh == "toan_bo" and (os.path.exists(p_kh) or os.path.exists(p_xm)):
+            if not os.path.exists(p_kh):
+                shutil.copyfile(p_xm, p_kh)
+            print(f"[{i + 1}/{len(ds)}] {name}: dung lai xac suat tung khung da luu", flush=True)
+            hh = c.HinhHoc(name)
+            R, Wt = chieu_lai(hh, p_kh, a.phi)
+            np.savez_compressed(p_npz, R=R.astype(np.float32), Wt=Wt.astype(np.float32), mo_hinh=ten_mh, vong=0, buoc=4.0)
+        elif a.het_gio and time.time() - T0 > a.het_gio:
+            con += 1
+            continue
         else:
             print(f"[{i + 1}/{len(ds)}] {name} (mo hinh {ten_mh})", flush=True)
             t = time.time()
@@ -374,11 +407,14 @@ def main():
                                  dem=dem(R, **L_)[0], **L_))
     if not rows:
         raise SystemExit("chua co ban do nao")
-    c.ghi_csv(os.path.join(out, "dem.csv"), rows)
-    tong_ket(rows, chi_tiet, out)
+    duoi = "_tat_ca" if a.tat_ca else ""
+    c.ghi_csv(os.path.join(out, f"dem{duoi}.csv"), rows)
+    tong_ket(rows, chi_tiet, out, duoi)
+    if con:
+        print(f"\n!! het gio: con {con} camera chua chay -> chay lai lenh nay de tiep")
 
 
-def tong_ket(rows, chi_tiet, out):
+def tong_ket(rows, chi_tiet, out, duoi=""):
     co = [r for r in rows if r["so_hoc_nhan"]]
     print(f"\n{'camera':34s} {'GT':>3s} {'nhan':>4s} {'dem':>4s}  ranh P/R")
     for r in rows:
@@ -403,7 +439,7 @@ def tong_ket(rows, chi_tiet, out):
     for b in L:
         b["sai_tb"] = round(b["sai_tb"] / max(1, b["n"]), 3)
     L.sort(key=lambda b: (-b["dung_nhan"], b["sai_tb"]))
-    c.ghi_csv(os.path.join(out, "luat.csv"), L)
+    c.ghi_csv(os.path.join(out, f"luat{duoi}.csv"), L)
     print("5 luat tot nhat (so voi so hoc nhin thay):")
     for b in L[:5]:
         print(f"  {b}")
